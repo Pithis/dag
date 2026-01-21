@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Masterpiece Gallery | Dream Aura Events</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#E0C782",
+                        "accent-gold": "#E0C782",
+                        "background-light": "#fbfaf9",
+                        "background-dark": "#0c0e10",
+                        "surface-dark": "#16191c",
+                    },
+                    fontFamily: {
+                        "display": ["Playfair Display", "serif"],
+                        "sans": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background-dark text-slate-100 transition-colors duration-500">
+    <!-- Header -->
+    <header class="fixed top-0 w-full z-50 transition-all duration-500 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <div
+                    class="size-10 bg-primary flex items-center justify-center rounded-xl text-background-dark shadow-lg shadow-primary/20">
+                    <span class="material-symbols-outlined text-2xl">auto_awesome</span>
+                </div>
+                <a href="index.html" class="text-2xl font-display font-bold tracking-tight uppercase gold-text">Dream
+                    Aura</a>
+            </div>
+            <nav class="hidden md:flex items-center gap-10">
+                <a class="text-sm font-semibold tracking-wide hover:text-accent-gold transition-colors"
+                    href="index.html">Home</a>
+                <a class="text-sm font-semibold tracking-wide text-accent-gold" href="portfolio.html">Portfolio</a>
+                <a class="text-sm font-semibold tracking-wide hover:text-accent-gold transition-colors"
+                    href="service.html">Services</a>
+                <a class="text-sm font-semibold tracking-wide hover:text-accent-gold transition-colors"
+                    href="about.html">About</a>
+                <a class="text-sm font-semibold tracking-wide hover:text-accent-gold transition-colors"
+                    href="contact.html">Contact</a>
+            </nav>
+            <button onclick="window.location.href='contact.html'"
+                class="bg-primary hover:bg-primary/90 text-background-dark px-8 py-3 rounded-full text-xs font-bold uppercase tracking-widest transition-all btn-glow">
+                Inquire Now
+            </button>
+        </div>
+    </header>
+
+    <main class="pt-32 pb-24">
+        <!-- Gallery Title -->
+        <section class="max-w-7xl mx-auto px-6 mb-20 reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-12">
+                <div class="max-w-3xl">
+                    <span class="text-primary font-bold tracking-[0.5em] text-[10px] uppercase mb-4 block">Archive of
+                        Excellence</span>
+                    <h1 class="text-6xl md:text-8xl font-display font-bold leading-none mb-8">Masterpieces</h1>
+                    <p class="text-xl text-slate-500 font-light leading-relaxed">
+                        Explore our curated odyssey of global transformations. Each project is a testament to the art of
+                        bespoke celebration.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-4 border-b border-white/5 pb-6">
+                    <button
+                        class="px-8 py-2 rounded-full bg-primary text-background-dark text-xs font-bold uppercase tracking-widest">All
+                        Work</button>
+                    <button
+                        class="px-8 py-2 rounded-full glass text-slate-400 text-xs font-bold uppercase tracking-widest hover:text-white transition-all">Weddings</button>
+                    <button
+                        class="px-8 py-2 rounded-full glass text-slate-400 text-xs font-bold uppercase tracking-widest hover:text-white transition-all">Galas</button>
+                    <button
+                        class="px-8 py-2 rounded-full glass text-slate-400 text-xs font-bold uppercase tracking-widest hover:text-white transition-all">Luxury
+                        Brand</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Grid -->
+        <section class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Large Item -->
+                <div
+                    class="group relative overflow-hidden rounded-[2rem] aspect-[3/4] md:col-span-2 lg:col-span-1 reveal">
+                    <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
+                        src="https://images.unsplash.com/photo-1519225495045-3b3635a2202c?auto=format&fit=crop&q=80"
+                        alt="Venetian Dream">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90">
+                    </div>
+                    <div
+                        class="absolute bottom-0 p-10 transform translate-y-6 group-hover:translate-y-0 transition-all duration-500">
+                        <span
+                            class="text-[10px] text-accent-gold uppercase tracking-[0.3em] font-bold mb-4 block">Venice,
+                            Italy • 2023</span>
+                        <h3 class="text-3xl font-display font-bold text-white mb-6">The Floating Opera</h3>
+                        <p
+                            class="text-white/60 text-sm mb-8 opacity-0 group-hover:opacity-100 transition-opacity max-w-md">
+                            A theatrical transformation of a historic palace along the Grand Canal, featuring
+                            custom-built stages over the water.
+                        </p>
+                        <a href="#"
+                            class="text-[10px] font-bold uppercase tracking-widest text-primary hover:text-white transition-colors">Case
+                            Study →</a>
+                    </div>
+                </div>
+
+                <!-- Regular Item -->
+                <div class="group relative overflow-hidden rounded-[2rem] aspect-square reveal"
+                    style="transition-delay: 200ms">
+                    <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
+                        src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&q=80"
+                        alt="Desert Mirage">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90">
+                    </div>
+                    <div class="absolute bottom-0 p-10">
+                        <span
+                            class="text-[10px] text-accent-gold uppercase tracking-[0.3em] font-bold mb-2 block">Dubai,
+                            UAE</span>
+                        <h3 class="text-2xl font-display font-bold text-white">Desert Orchid</h3>
+                    </div>
+                </div>
+
+                <!-- Regular Item -->
+                <div class="group relative overflow-hidden rounded-[2rem] aspect-[4/5] reveal"
+                    style="transition-delay: 300ms">
+                    <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
+                        src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&q=80"
+                        alt="Tech Launch">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90">
+                    </div>
+                    <div class="absolute bottom-0 p-10">
+                        <span class="text-[10px] text-accent-gold uppercase tracking-[0.3em] font-bold mb-2 block">San
+                            Francisco, USA</span>
+                        <h3 class="text-2xl font-display font-bold text-white">Nexus Reveal</h3>
+                    </div>
+                </div>
+
+                <!-- Portrait Item -->
+                <div class="group relative overflow-hidden rounded-[2rem] aspect-[3/4] reveal">
+                    <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
+                        src="https://images.unsplash.com/photo-1478147427282-58a87a120781?auto=format&fit=crop&q=80"
+                        alt="Winter Gala">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90">
+                    </div>
+                    <div class="absolute bottom-0 p-10">
+                        <span class="text-[10px] text-accent-gold uppercase tracking-[0.3em] font-bold mb-2 block">St.
+                            Moritz, Switzerland</span>
+                        <h3 class="text-2xl font-display font-bold text-white">Ice Palace Gala</h3>
+                    </div>
+                </div>
+
+                <!-- Wide Item -->
+                <div class="group relative overflow-hidden rounded-[2rem] aspect-video md:col-span-2 reveal">
+                    <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
+                        src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&q=80"
+                        alt="Afterparty">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90">
+                    </div>
+                    <div class="absolute bottom-0 p-10">
+                        <span
+                            class="text-[10px] text-accent-gold uppercase tracking-[0.3em] font-bold mb-2 block">Ibiza,
+                            Spain</span>
+                        <h3 class="text-4xl font-display font-bold text-white">Midnight Sun</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-surface-dark py-20 border-t border-white/5 mt-20">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p class="text-[10px] uppercase tracking-[0.5em] text-slate-600 mb-8">© 2024 Dream Aura Events. Defined by
+                Elegance.</p>
+            <div class="flex justify-center gap-12">
+                <a href="index.html"
+                    class="text-xs font-bold uppercase tracking-widest hover:text-accent-gold transition-colors">Home</a>
+                <a href="service.html"
+                    class="text-xs font-bold uppercase tracking-widest hover:text-accent-gold transition-colors">Services</a>
+                <a href="contact.html"
+                    class="text-xs font-bold uppercase tracking-widest hover:text-accent-gold transition-colors">Inquire</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

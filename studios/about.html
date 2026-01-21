@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>About Dream Aura Studios</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Epilogue:wght@100..900&amp;family=Noto+Sans:wght@100..900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script src="script.js" defer></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#30656e",
+                        "accent": "#C4B89F",
+                        "background-light": "#f6f7f7",
+                        "background-dark": "#111418",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: "Epilogue", sans-serif
+        }
+
+        /* Custom noise texture overlay */
+        .grain-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.03;
+            background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAS69ylAUaWNOW8jxNt_HPGcQx2k8Ede0bsmx-yg14Gt4YmCEXPTCGfkCO8E2vCZQ4lkrs-6GENYl23vyq-gng0PfD1gcRJGppzWhgjl2mUOzZVD8osBQaKbZnrSlBw4e6i7i3Zxn4fJOPf51BXrI1C0TdvBXPSy-PwdG8zRkM8y3QmINN_INfVZuC7QlRcoR8PsC0sOZrrjrYhnDpJC-u8xj2zOYsJNDJCLOuCrI0oP7L7GcBJvSmLFCP64-39UdYeR6HnAmihc3Q)
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white transition-colors duration-300">
+    <div class="grain-overlay"></div>
+    <div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+        <!-- Navigation -->
+        <header
+            class="fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b border-white/5 bg-background-dark/80 backdrop-blur-md">
+            <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+                <div class="flex items-center gap-3 group cursor-pointer" onclick="window.location.href='index.html'">
+                    <div
+                        class="relative size-8 flex items-center justify-center border border-accent-gold/40 rounded-full">
+                        <span
+                            class="material-symbols-outlined text-accent-gold text-lg group-hover:rotate-180 transition-transform duration-700">flare</span>
+                        <div class="absolute inset-0 bg-accent-gold/10 blur-md rounded-full"></div>
+                    </div>
+                    <h1 class="text-xl font-bold tracking-tighter uppercase text-white">Dream Aura <span
+                            class="font-light text-accent-gold/80">Studios</span></h1>
+                </div>
+                <nav class="hidden md:flex items-center gap-10">
+                    <a class="text-sm font-medium tracking-widest uppercase hover:text-accent-gold transition-colors"
+                        href="about.html">About</a>
+                    <a class="text-sm font-medium tracking-widest uppercase hover:text-accent-gold transition-colors"
+                        href="gallery.html">Gallery</a>
+                    <a class="text-sm font-medium tracking-widest uppercase hover:text-accent-gold transition-colors"
+                        href="services.html">Services</a>
+                    <a href="contact.html"
+                        class="bg-primary hover:bg-primary/90 text-white px-6 py-2 rounded-full text-xs font-bold tracking-[0.2em] uppercase transition-all shadow-lg shadow-primary/20">
+                        Inquire
+                    </a>
+                </nav>
+                <button class="md:hidden text-white">
+                    <span class="material-symbols-outlined text-3xl">menu</span>
+                </button>
+            </div>
+        </header>
+        <main class="flex-1 mt-24">
+            <!-- Hero Section: The Visionary -->
+            <section class="max-w-[1200px] mx-auto px-6 py-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7 relative group">
+                        <div
+                            class="absolute -top-4 -left-4 w-24 h-24 border-t-2 border-l-2 border-accent/30 rounded-tl-xl">
+                        </div>
+                        <div
+                            class="absolute -bottom-4 -right-4 w-24 h-24 border-b-2 border-r-2 border-accent/30 rounded-br-xl">
+                        </div>
+                        <div class="aspect-[4/5] overflow-hidden rounded-xl bg-primary/20 relative shadow-2xl">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-background-dark/60 via-transparent to-transparent z-10">
+                            </div>
+                            <img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100"
+                                data-alt="Cinematic low-light portrait of the lead photographer"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCymKAV236SnvyWskJSBS39yO5b3ErqXVEUDSs_hTZ0x77o0TuoiVIq-iA4HiMucjbrOR4mTygBkzhofaz1MLuC5CE8PYrGB59puN4AlEKmvDpYTEwD3oz7JxKdWk-oB5iE8ivO1u0uwLoLD3VYZJU9N1w12ae6prYGfylNi6HMpTYjdUEoDD4wSJqJ5CJKioTxwRM40tG82i_PlAKNqOBPDuJ86ZLQztCEbdq0frSHEyE5d8bvZi0mCExYVakKx8taG1KJ0D2Efwo" />
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 space-y-8 lg:pl-8">
+                        <div>
+                            <span class="text-accent text-sm font-bold tracking-[0.2em] uppercase block mb-4">Lead
+                                Photographer</span>
+                            <h1 class="text-5xl lg:text-7xl font-black leading-[1.1] tracking-tighter mb-6">
+                                The <span class="text-primary italic">Visionary</span> Behind the Lens
+                            </h1>
+                            <p class="text-lg text-slate-400 leading-relaxed font-light">
+                                Elena Vance founded Dream Aura Studios on a single principle: that the most beautiful
+                                moments exist in the periphery of our vision.
+                            </p>
+                        </div>
+                        <button class="flex items-center gap-4 group">
+                            <span
+                                class="size-12 rounded-full border border-primary flex items-center justify-center group-hover:bg-primary transition-all">
+                                <span
+                                    class="material-symbols-outlined text-primary group-hover:text-white transition-colors">play_arrow</span>
+                            </span>
+                            <span class="font-bold tracking-widest text-xs uppercase">Watch Documentary</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+            <!-- Separator -->
+            <div class="max-w-[1200px] mx-auto px-6">
+                <div class="h-px w-full bg-gradient-to-r from-transparent via-accent/20 to-transparent"></div>
+            </div>
+            <!-- Philosophy Section -->
+            <section class="max-w-[1200px] mx-auto px-6 py-24">
+                <div class="max-w-3xl mx-auto text-center space-y-6">
+                    <h2 class="text-3xl font-bold tracking-tight">The Dream Aura Ethos</h2>
+                    <p class="text-xl text-slate-400 font-light leading-relaxed">
+                        Our philosophy centers on the <span class="text-white font-medium italic">‘Ethereal
+                            Glow’</span>—a unique approach to photography that merges the boundary between reality and
+                        dreams. We believe in capturing the unseen textures of light, prism leaks, and organic emotions
+                        that a clinical camera usually ignores.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16">
+                    <!-- Text Block 1 -->
+                    <div
+                        class="p-8 bg-primary/5 rounded-xl border border-primary/10 hover:border-accent/40 transition-colors group">
+                        <span class="material-symbols-outlined text-accent mb-6 scale-125">filter_vintage</span>
+                        <h3 class="text-xl font-bold mb-4 group-hover:text-primary transition-colors">Organic Movement
+                        </h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">We embrace the blur. Life is never static, and
+                            our frames reflect the natural flow of time and energy through intentional motion.</p>
+                    </div>
+                    <!-- Text Block 2 -->
+                    <div
+                        class="p-8 bg-primary/5 rounded-xl border border-primary/10 hover:border-accent/40 transition-colors group">
+                        <span class="material-symbols-outlined text-accent mb-6 scale-125">auto_awesome</span>
+                        <h3 class="text-xl font-bold mb-4 group-hover:text-primary transition-colors">Prism Textures
+                        </h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Using antique glass and physical prisms, we
+                            refract light into rainbows that dance across the skin, creating a halo of magic.</p>
+                    </div>
+                    <!-- Text Block 3 -->
+                    <div
+                        class="p-8 bg-primary/5 rounded-xl border border-primary/10 hover:border-accent/40 transition-colors group">
+                        <span class="material-symbols-outlined text-accent mb-6 scale-125">flare</span>
+                        <h3 class="text-xl font-bold mb-4 group-hover:text-primary transition-colors">Light Leaks</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">We don't avoid imperfections; we invite them.
+                            Subtle light leaks add warmth and nostalgia, making every frame feel like a memory.</p>
+                    </div>
+                </div>
+            </section>
+            <!-- Asymmetrical Grid: Process Gallery -->
+            <section class="bg-primary/5 py-24">
+                <div class="max-w-[1200px] mx-auto px-6">
+                    <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
+                        <div class="max-w-md">
+                            <h2 class="text-4xl font-black mb-4">Behind the Aura</h2>
+                            <p class="text-slate-400">An intimate look at the experimental textures and environments
+                                where our dreams take shape.</p>
+                        </div>
+                        <button
+                            class="text-accent border-b border-accent pb-1 text-sm font-bold hover:text-primary hover:border-primary transition-colors tracking-widest uppercase">
+                            View the Lab
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[300px]">
+                        <div class="md:col-span-2 md:row-span-2 overflow-hidden rounded-xl">
+                            <img class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                                data-alt="Ethereal landscape with soft light flare"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDE8rzPxS8_vkvC7h_X7b6sakV8LCn5GKLx7cj6_Zc3YNr5cSwNyYgSWSZrZNF_TlumgEkhfWm7U4jfN7DJKzGkt8x2mAvyUGzQB_rZUvPiBEd-uxIMdh4RUsBZwPId4ES0t_TaAZloqcmW-XQ0H0os6k23lY80LSnZ1fEG3BYmJ-nhOLlbNoItuIvB94Z8gYs89V1km8uoZoxzf75-0p6MY_Oa9GPwmpm521GH8E7Feul0JXit7SngzCM3KEuHV06tUEqPHxyTS5c" />
+                        </div>
+                        <div class="overflow-hidden rounded-xl">
+                            <img class="w-full h-full object-cover grayscale"
+                                data-alt="Abstract prism reflection in water"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAywJ020JahVdNARVQ_EawmjgHbGo0SDhwk9v5f7ACY0n11GDcisaHHd6oSERxB1G5DGgFpuigTEiik-4ErkK5MzlW2cMWThJ1TUcUTtrXGbdgKUxgJQZHVg3EkLELGbh0G0Gr_KAyVWDEw2e7wood5QavcpFLVPEyjuBGyjpC30bHRFxMf2kbakzNrua4zpmnronW37wXO8E6HW2y-yUO_HILgp2EOsuTd4wCsAgBQcjMBf4CgjMmeGuqlGr0dBaIAE8f0FzQEWw" />
+                        </div>
+                        <div class="overflow-hidden rounded-xl">
+                            <img class="w-full h-full object-cover" data-alt="Soft focus close up of organic textures"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCT2HvaszRMPANyk_X3deCZD-TF8HXS8p3z8VTBp72TDjXQj39iOr7GSWdIvDK5E6KS0pEXDsMq0OlcZPLcQOAXEfBjdefhdJkQXQbHzTvNCI7w71JTf5LaNewIL1UhfmtHj7LRKPIpUSS-NfoVgb7mALmLnLH6FD7h7uzDOg-I4XYgivK7jpsd2ia6HWpGZeTrRt6hPseivE2yTmuFzKz9VRAibAs2_M97rfjXEo46TCbosU4Q-TK4_3w4wbV7lnxuvbnTtmU-Tfg" />
+                        </div>
+                        <div class="md:col-span-2 overflow-hidden rounded-xl">
+                            <img class="w-full h-full object-cover contrast-125"
+                                data-alt="Behind the scenes studio lighting setup"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9cFxlHMIECWBBQFMIsjkvgqXF9tMpot1V8nvRwSLEKWoH37FjA9Q0k51yr4N-jjYNTS_sZoEgsBnQslRKoCFp0UYeyfijd0U6WNvnN--_ldbIlxxs-FD_3Kd5Ys2zH5ir1kGL0Hh1qGlB98lGWGurYKa8HcBWowNUvh1ANCw0-tTlOgtvLlDPcTI2JgznZPQgo4tfZnddAexkUsDPnGzaKLjVJJTPMmIJ3KLeHnYjMvJAowq7FLEUN0lJyLAbTB4hs8Mzmq97oz0" />
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Accolades Section -->
+            <section class="max-w-[1200px] mx-auto px-6 py-24">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+                    <div>
+                        <h2 class="text-sm font-bold text-accent uppercase tracking-[0.3em] mb-8">Recognitions</h2>
+                        <ul class="space-y-8">
+                            <li class="flex items-start gap-6 border-b border-white/5 pb-8 group">
+                                <span
+                                    class="text-3xl font-light text-primary group-hover:italic transition-all">01</span>
+                                <div>
+                                    <h4 class="text-xl font-bold mb-2">Vogue Art Feature</h4>
+                                    <p class="text-slate-400 text-sm italic">"Redefining the digital portrait in the era
+                                        of AI."</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-6 border-b border-white/5 pb-8 group">
+                                <span
+                                    class="text-3xl font-light text-primary group-hover:italic transition-all">02</span>
+                                <div>
+                                    <h4 class="text-xl font-bold mb-2">Sony Alpha Master</h4>
+                                    <p class="text-slate-400 text-sm italic">Ambassador for high-speed atmospheric
+                                        capturing.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-6 group">
+                                <span
+                                    class="text-3xl font-light text-primary group-hover:italic transition-all">03</span>
+                                <div>
+                                    <h4 class="text-xl font-bold mb-2">Paris Photo 2023</h4>
+                                    <p class="text-slate-400 text-sm italic">Silver medalist in the "Experimental Light"
+                                        category.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-primary p-12 rounded-xl flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-4 opacity-10">
+                            <span class="material-symbols-outlined text-[10rem]">format_quote</span>
+                        </div>
+                        <p class="text-2xl font-light italic leading-relaxed z-10">
+                            "The camera is just a box. Dream Aura is about what happens when you let the light leak in
+                            and the shadows speak."
+                        </p>
+                        <div class="mt-8 z-10">
+                            <div class="h-px w-12 bg-accent mb-4"></div>
+                            <span class="font-bold tracking-widest text-xs uppercase">Founder Statement</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- Footer -->
+        <footer class="bg-background-dark border-t border-primary/10 py-12">
+            <div class="max-w-[1200px] mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="flex items-center gap-3">
+                    <div class="size-6 text-primary">
+                        <svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                            <path clip-rule="evenodd"
+                                d="M47.2426 24L24 47.2426L0.757355 24L24 0.757355L47.2426 24ZM12.2426 21H35.7574L24 9.24264L12.2426 21Z"
+                                fill="currentColor" fill-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-bold tracking-tight">Dream Aura</h2>
+                </div>
+                <div class="flex gap-8">
+                    <a class="text-slate-500 hover:text-white transition-colors text-sm uppercase tracking-widest"
+                        href="#">Instagram</a>
+                    <a class="text-slate-500 hover:text-white transition-colors text-sm uppercase tracking-widest"
+                        href="#">Vimeo</a>
+                    <a class="text-slate-500 hover:text-white transition-colors text-sm uppercase tracking-widest"
+                        href="#">Pinterest</a>
+                </div>
+                <p class="text-slate-600 text-[10px] uppercase tracking-widest">© 2024 DREAM AURA STUDIOS. ALL RIGHTS
+                    RESERVED.</p>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>

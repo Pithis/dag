@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Dream Aura Portfolio Gallery</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Epilogue:wght@100..900&family=Noto+Sans:wght@100..900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script src="script.js" defer></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#30656e",
+                        "background-light": "#f6f7f7",
+                        "background-dark": "#111418",
+                        "accent-gold": "#C4B89F",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .masonry-grid {
+            column-count: 3;
+            column-gap: 1.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .masonry-grid {
+                column-count: 1;
+            }
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+
+        .ethereal-glow:hover {
+            box-shadow: 0 0 25px -5px rgba(48, 101, 110, 0.4);
+        }
+
+        .letter-spacing-wide {
+            letter-spacing: 0.15em;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white transition-colors duration-300">
+    <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+        <!-- Header Section -->
+        <header
+            class="fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b border-white/5 bg-background-dark/80 backdrop-blur-md">
+            <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+                <div class="flex items-center gap-3 group cursor-pointer" onclick="window.location.href='index.html'">
+                    <div
+                        class="relative size-8 flex items-center justify-center border border-accent-gold/40 rounded-full">
+                        <span
+                            class="material-symbols-outlined text-accent-gold text-lg group-hover:rotate-180 transition-transform duration-700">flare</span>
+                        <div class="absolute inset-0 bg-accent-gold/10 blur-md rounded-full"></div>
+                    </div>
+                    <h1 class="text-xl font-bold tracking-tighter uppercase text-white">Dream Aura <span
+                            class="font-light text-accent-gold/80">Studios</span></h1>
+                </div>
+                <nav class="hidden md:flex items-center gap-10">
+                    <a class="text-sm font-medium tracking-widest uppercase hover:text-accent-gold transition-colors"
+                        href="about.html">About</a>
+                    <a class="text-sm font-medium tracking-widest uppercase hover:text-accent-gold transition-colors"
+                        href="gallery.html">Gallery</a>
+                    <a class="text-sm font-medium tracking-widest uppercase hover:text-accent-gold transition-colors"
+                        href="services.html">Services</a>
+                    <a href="contact.html"
+                        class="bg-primary hover:bg-primary/90 text-white px-6 py-2 rounded-full text-xs font-bold tracking-[0.2em] uppercase transition-all shadow-lg shadow-primary/20">
+                        Inquire
+                    </a>
+                </nav>
+                <button class="md:hidden text-white">
+                    <span class="material-symbols-outlined text-3xl">menu</span>
+                </button>
+            </div>
+        </header>
+        <main class="flex-grow max-w-7xl mx-auto px-6 py-12 w-full">
+            <!-- Headline Section -->
+            <div class="text-center mb-16 space-y-4">
+                <h2 class="text-4xl md:text-6xl font-bold tracking-tight">The Gallery: Capturing the Ethereal</h2>
+                <div class="h-px w-24 bg-accent-gold mx-auto"></div>
+                <p class="text-slate-500 dark:text-slate-400 max-w-2xl mx-auto text-lg">A curated collection of moments
+                    suspended in time, blending light and emotion into visual poetry.</p>
+            </div>
+            <!-- Filter Bar -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button
+                    class="px-6 py-2 rounded-full text-xs font-bold uppercase letter-spacing-wide bg-primary text-white shadow-lg shadow-primary/20">All</button>
+                <button
+                    class="px-6 py-2 rounded-full text-xs font-bold uppercase letter-spacing-wide bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-primary/10 transition-all border border-transparent hover:border-primary/30">Ethereal
+                    Weddings</button>
+                <button
+                    class="px-6 py-2 rounded-full text-xs font-bold uppercase letter-spacing-wide bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-primary/10 transition-all border border-transparent hover:border-primary/30">Dreamy
+                    Portraits</button>
+                <button
+                    class="px-6 py-2 rounded-full text-xs font-bold uppercase letter-spacing-wide bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-primary/10 transition-all border border-transparent hover:border-primary/30">Atmospheric
+                    Landscapes</button>
+                <button
+                    class="px-6 py-2 rounded-full text-xs font-bold uppercase letter-spacing-wide bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-primary/10 transition-all border border-transparent hover:border-primary/30">Cinematic
+                    Commercial</button>
+            </div>
+            <!-- Masonry Grid -->
+            <div class="masonry-grid">
+                <!-- Card 1 -->
+                <div
+                    class="masonry-item group relative overflow-hidden rounded-lg bg-slate-200 dark:bg-slate-800 ethereal-glow transition-all duration-500">
+                    <img alt="Ethereal wedding veil in wind"
+                        class="w-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100"
+                        data-alt="A bride's long veil catching the wind in a field"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnMCSFvO_SHplqmaLZxCgfW7j31dcfS7RiNErKEK42FRlcsR-1WIckP6DDrkeHto5fallJpDRqe-XrJZbn88Wi7THsuQnttAHVkKYW6dpuMSxh_HSWxTncwwUxiTE5-hNciirPWNCuRvV5HMpRbX46_UK31qBlC6ifZElSEuHYsCQpY3dz4YVQLQ-pvvM2ke4PetWljF36wryVr70kecVwDGXxwdMvrPNMPvQwm_FwS5mvsDWN1PUEk8bsJWsYeCNcu7pus6_mE1Y" />
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-background-dark/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+                        <span class="text-accent-gold text-xs font-bold uppercase tracking-widest mb-2">Weddings</span>
+                        <h3 class="text-2xl font-bold text-white leading-tight">Serene Veil</h3>
+                        <p class="text-slate-300 text-sm mt-1">Isle of Skye, 2023</p>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div
+                    class="masonry-item group relative overflow-hidden rounded-lg bg-slate-200 dark:bg-slate-800 ethereal-glow transition-all duration-500">
+                    <img alt="Moody portrait with cinematic lighting"
+                        class="w-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100"
+                        data-alt="Close up portrait of a woman with dramatic soft lighting"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1JZPG0iAhLdzyXIoH4Q_Rh_VxuFT_dU_XV9dZ8zcOjCscR4cLF3aGmb742SBsIKD5kEwSZtSTimDNuB7otiRJGT_TymagKn613tPG-BN9nYHBk3XH-qYhotLlTR8GMGwXwvssilOE1RZFIXDtDePvullk7Vy4hRGVosPaMw6P8tsvQOeKPPRbYWAn2TKz35sY3AUP1KETy27xH3ilPmW56PkWDwaW3XA1dmRg4nIWfyBbgGkIwz2cM1rwCZOSROtcpZDW6uN67Kc" />
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-background-dark/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+                        <span class="text-accent-gold text-xs font-bold uppercase tracking-widest mb-2">Portraits</span>
+                        <h3 class="text-2xl font-bold text-white leading-tight">Midnight Bloom</h3>
+                        <p class="text-slate-300 text-sm mt-1">London Studio</p>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div
+                    class="masonry-item group relative overflow-hidden rounded-lg bg-slate-200 dark:bg-slate-800 ethereal-glow transition-all duration-500">
+                    <img alt="Mist covered mountain range"
+                        class="w-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100"
+                        data-alt="Dreamy landscape showing mountains shrouded in thick mist"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoTjCU1u9C51WkzVgfPXj_Ygu1rRlLyymzsdRCpvbhZ8_rG-H-7CVEreePZdHReJeM-jVieenEK9KJKJ4B195qSbvZj0d8VbcXM_18WDZBuIxuBWRUxbEmiLpK0_aXDSxC6o9fO7aaTPuK7u4gtsCx6YStDz8Olpwtw6KFMtVzNuv5dpoXh9CsGq_lrEpg91FY5Lprstl4DI5ivVKLT6fw1dgPXDHeChT3KIeEy0wW-yVpQoCfXCgM9m40Sy0TFEzg549eNJb6BV4" />
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-background-dark/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+                        <span
+                            class="text-accent-gold text-xs font-bold uppercase tracking-widest mb-2">Landscapes</span>
+                        <h3 class="text-2xl font-bold text-white leading-tight">Ethereal Mist</h3>
+                        <p class="text-slate-300 text-sm mt-1">Yosemite Valley</p>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div
+                    class="masonry-item group relative overflow-hidden rounded-lg bg-slate-200 dark:bg-slate-800 ethereal-glow transition-all duration-500">
+                    <img alt="Golden hour fashion shoot"
+                        class="w-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100"
+                        data-alt="Woman in a flowing dress during sunset light"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlhcMi_EzP4MCsUEN95PLfZ70DK1sN9VE_njK-Na7DVXBrgiLF1X3g1cfiNIXjCqGkVetZ-nwxmhnXedwyUoBrA_HI6tHahAuWmRehOcv99WQiRISuPWH4FBXV6soI20hMpoA5BvnzZohuUOy5VbdwOOdwcKFzT5egNs2adUSQFu_B1RPv-DqU4TpGXPEB_WwR_Dd1cx6BLXbezItRdFBsrNWOWzuCri8N_0ajyauYu1NKls6ZiTIlmhvrcXianao7_iGi_UMFR4s" />
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-background-dark/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+                        <span
+                            class="text-accent-gold text-xs font-bold uppercase tracking-widest mb-2">Commercial</span>
+                        <h3 class="text-2xl font-bold text-white leading-tight">Golden Hour</h3>
+                        <p class="text-slate-300 text-sm mt-1">Amalfi Coast</p>
+                    </div>
+                </div>
+                <!-- Card 5 -->
+                <div
+                    class="masonry-item group relative overflow-hidden rounded-lg bg-slate-200 dark:bg-slate-800 ethereal-glow transition-all duration-500">
+                    <img alt="Deep green forest rays"
+                        class="w-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100"
+                        data-alt="Sunlight piercing through tall trees in a lush forest"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzaowNy5DvVLuZr6aFE7PAysYlzH2mftBCHCYE4de4LsVt-OwduthVCAqRU_SVTmFjeUQZMFJPxTLzaK1TCdatqU-W8zvxvFbaymDzOdU9W_q3HH_elmkpvBniS3c4zp_YMwIVkLx7tg3tjQanu8N4czn4mI20w_m94c3JhvXrsUexHPRJnAEf4xi8YjjcUN4ciO7abPbj9r6O5nWw8M1-Wy__taV4328LRsRdNmggGxOkaFXhGi0Y90uzHWrPcgicYRKEJo9Fh_8" />
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-background-dark/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+                        <span
+                            class="text-accent-gold text-xs font-bold uppercase tracking-widest mb-2">Landscapes</span>
+                        <h3 class="text-2xl font-bold text-white leading-tight">Silent Forest</h3>
+                        <p class="text-slate-300 text-sm mt-1">Pacific Northwest</p>
+                    </div>
+                </div>
+                <!-- Card 6 -->
+                <div
+                    class="masonry-item group relative overflow-hidden rounded-lg bg-slate-200 dark:bg-slate-800 ethereal-glow transition-all duration-500">
+                    <img alt="Abstract wedding ring capture"
+                        class="w-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100"
+                        data-alt="Close up artistic shot of two wedding rings with bokeh"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfHcTPIyUSTlV_SHPhZjaKs3-NdUJHDKh3BWoTtUyzGf3257wuJ1E3_nFYq1WdplXIU6rOOClSTSYqv57B10bLLIn9nel4rPtFSx9qx6xEFnz_l0dWkHyqhJzuoMi8db-q0HtgrDp_fpPRjW5RaNEbKTR-kaCLwudj7a5Tdn7kU8tGrhgA-FxoZv8t2w6DsLw7BTEVSFVnMxyJxdEgt9vPSBZymrxpPYPHWXWNzjSRxDhI0WMG8S6xHXKiIsJLeYcv3cKobNEC9nw" />
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-background-dark/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+                        <span class="text-accent-gold text-xs font-bold uppercase tracking-widest mb-2">Weddings</span>
+                        <h3 class="text-2xl font-bold text-white leading-tight">Celestial Bond</h3>
+                        <p class="text-slate-300 text-sm mt-1">Santorini</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer Section -->
+            <footer class="mt-24 py-12 border-t border-slate-200 dark:border-slate-800">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                    <div class="flex items-center gap-6">
+                        <a class="text-slate-400 hover:text-primary transition-colors uppercase text-[10px] font-bold tracking-[0.2em]"
+                            href="#">Instagram</a>
+                        <a class="text-slate-400 hover:text-primary transition-colors uppercase text-[10px] font-bold tracking-[0.2em]"
+                            href="#">LinkedIn</a>
+                        <a class="text-slate-400 hover:text-primary transition-colors uppercase text-[10px] font-bold tracking-[0.2em]"
+                            href="#">Vimeo</a>
+                    </div>
+                    <p class="text-slate-500 text-[10px] uppercase tracking-[0.2em]">© 2024 Dream Aura Studios. All
+                        rights reserved.</p>
+                    <div class="flex items-center gap-6">
+                        <a class="text-slate-400 hover:text-primary transition-colors uppercase text-[10px] font-bold tracking-[0.2em]"
+                            href="#">Privacy</a>
+                        <a class="text-slate-400 hover:text-primary transition-colors uppercase text-[10px] font-bold tracking-[0.2em]"
+                            href="#">Terms</a>
+                    </div>
+                </div>
+            </footer>
+        </main>
+        <!-- Floating Contact CTA -->
+        <div class="fixed bottom-8 right-8 z-50">
+            <button onclick="window.location.href='contact.html'"
+                class="flex items-center gap-4 bg-primary text-white pl-5 pr-7 py-4 rounded-full shadow-2xl shadow-primary/40 hover:scale-105 active:scale-95 transition-all group overflow-hidden relative">
+                <span class="material-symbols-outlined text-2xl relative z-10">mail</span>
+                <span class="font-bold uppercase text-xs tracking-widest relative z-10">Contact Studio</span>
+                <div
+                    class="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                </div>
+            </button>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Dream Aura | Digital Marketing Agency</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%2300FFFF' d='M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z'/%3E%3C/svg%3E">
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;500;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#134758",
+                        "accent": "#00FFFF",
+                        "background-light": "#f9f9fa",
+                        "background-dark": "#111218",
+                        "nebula": "#1C2027",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .ethereal-glow {
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        #mobile-menu {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #mobile-menu.hidden-menu {
+            transform: translateX(100%);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white selection:bg-accent/30">
+    <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+        <header
+            class="fixed top-0 z-50 w-full border-b border-white/5 bg-background-dark/80 backdrop-blur-lg px-6 lg:px-20 py-4">
+            <div class="mx-auto flex max-w-7xl items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/20 text-accent">
+                        <span class="material-symbols-outlined text-3xl">auto_awesome</span>
+                    </div>
+                    <h2 class="text-xl font-extrabold tracking-tight text-white">Dream Aura Events <span
+                            class="text-accent underline decoration-2 underline-offset-4">DAE</span></h2>
+                </div>
+                <nav class="hidden md:flex items-center gap-10">
+                    <a class="text-sm font-medium text-slate-400 transition-colors hover:text-accent"
+                        href="#services">Services</a>
+                    <a class="text-sm font-medium text-slate-400 transition-colors hover:text-accent"
+                        href="#case-studies">Case
+                        Studies</a>
+                    <a class="text-sm font-medium text-slate-400 transition-colors hover:text-accent"
+                        href="#about">About</a>
+                    <a class="text-sm font-medium text-slate-400 transition-colors hover:text-accent"
+                        href="#contact">Contact</a>
+                    <a class="text-[10px] font-bold text-white/40 hover:text-accent transition-colors flex items-center gap-1"
+                        href="../index.html">
+                        <span class="material-symbols-outlined text-sm">arrow_back</span> Group
+                    </a>
+                </nav>
+                <div class="flex items-center gap-4">
+                    <button
+                        class="hidden lg:flex items-center gap-2 text-sm font-bold text-white transition-all hover:opacity-80">
+                        Log In
+                    </button>
+                    <button
+                        class="rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-white shadow-lg transition-all hover:bg-primary/80 hover:scale-105 active:scale-95">
+                        Get Started
+                    </button>
+                    <button id="menu-toggle" class="md:hidden flex items-center justify-center p-2 text-white">
+                        <span class="material-symbols-outlined text-3xl">menu</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Mobile Menu (Moved out of header for better stacking) -->
+        <div id="mobile-menu"
+            class="hidden-menu fixed inset-0 z-[100] flex flex-col bg-[#111218] p-8 md:hidden overflow-y-auto">
+            <div class="flex items-center justify-between mb-12">
+                <div class="flex items-center gap-3">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/20 text-accent">
+                        <span class="material-symbols-outlined text-3xl">auto_awesome</span>
+                    </div>
+                    <h2 class="text-xl font-extrabold tracking-tight text-white">Dream Aura</h2>
+                </div>
+                <button id="menu-close" class="flex items-center justify-center p-2 text-white">
+                    <span class="material-symbols-outlined text-3xl">close</span>
+                </button>
+            </div>
+            <nav class="flex flex-col gap-8">
+                <a class="mobile-link text-3xl font-bold text-white hover:text-accent transition-colors"
+                    href="#services">Services</a>
+                <a class="mobile-link text-3xl font-bold text-white hover:text-accent transition-colors"
+                    href="#case-studies">Case Studies</a>
+                <a class="mobile-link text-3xl font-bold text-white hover:text-accent transition-colors"
+                    href="#about">About</a>
+                <a class="mobile-link text-3xl font-bold text-white hover:text-accent transition-colors"
+                    href="#contact">Contact</a>
+            </nav>
+            <div class="mt-12 pt-10 border-t border-white/10 space-y-6">
+                <button
+                    class="w-full rounded-2xl bg-accent px-8 py-4 text-sm font-extrabold text-background-dark shadow-lg shadow-accent/20">Get
+                    Started</button>
+                <button
+                    class="w-full rounded-2xl border border-white/20 px-8 py-4 text-sm font-extrabold text-white hover:bg-white/5 transition-colors">Log
+                    In</button>
+            </div>
+        </div>
+        <main class="flex-1 pt-24">
+            <section class="mx-auto max-w-7xl px-6 py-12 lg:py-24">
+                <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                    <div
+                        class="flex flex-col justify-center rounded-3xl bg-nebula p-8 lg:col-span-8 lg:p-16 border border-white/5 relative overflow-hidden group">
+                        <div
+                            class="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-primary/20 blur-[100px] transition-all group-hover:bg-primary/40">
+                        </div>
+                        <div class="relative z-10">
+                            <span
+                                class="mb-4 inline-block rounded-full bg-accent/10 px-4 py-1 text-xs font-bold uppercase tracking-widest text-accent">Digital
+                                Excellence Agency</span>
+                            <h1 class="mb-6 text-4xl font-extrabold leading-[1.1] text-white md:text-6xl lg:text-7xl">
+                                Ignite Your Brand’s <span
+                                    class="bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">Digital
+                                    Potential</span>
+                            </h1>
+                            <p class="mb-10 max-w-xl text-lg text-slate-400 leading-relaxed">
+                                Elevate your presence with data-driven growth and creative mystique. We blend the art of
+                                storytelling with the science of scale.
+                            </p>
+                            <div class="flex flex-wrap gap-4">
+                                <button
+                                    class="rounded-xl bg-accent px-8 py-4 text-sm font-extrabold text-background-dark transition-all hover:shadow-[0_0_20px_rgba(0,255,255,0.4)]">
+                                    Start Your Transformation
+                                </button>
+                                <button
+                                    class="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-8 py-4 text-sm font-bold text-white transition-all hover:bg-white/10">
+                                    <span class="material-symbols-outlined">play_circle</span>
+                                    View Showreel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-6 lg:col-span-4">
+                        <div
+                            class="h-full rounded-3xl bg-primary/10 border border-primary/20 p-8 flex flex-col justify-between overflow-hidden relative">
+                            <div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-xl mb-4 opacity-60 grayscale hover:grayscale-0 transition-all duration-700"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC8_b3nIezSGbyY11lkaWcT7m7606hR-XZhKcO7D7QRcG9ci_w11nx42x8LCJpFUNzDxJFPmCau3aTGt9JgrbdqUcEKcZ00u_B7zwkGriTvfABOh4se2vC6PwJXW1Xf80Q-t3DCJYx4lqAA-hyGxJf5_6rL3CgELLApgdMA-YsN7CWv1ICrQbQfWBBt9KPpEK9K5ww5hs8w-onwnKKoRmmOOpHCT9MRqICoJv2swCYyR38PnHx2W1EqhWtzPQrmUpjpBka2yS1s0CHx");'>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Data Mystique</h3>
+                                <p class="text-sm text-slate-400 mt-2">Where algorithms meet intuition to create market
+                                    leaders.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="mx-auto max-w-7xl px-6 py-20 scroll-mt-24" id="services">
+                <div class="mb-16 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end reveal">
+                    <div class="max-w-2xl">
+                        <h2 class="text-3xl font-extrabold text-white md:text-4xl">Our Precision Services</h2>
+                        <p class="mt-4 text-slate-400">Tailored strategies engineered to dominate digital landscapes and
+                            capture attention.</p>
+                    </div>
+                    <a class="group flex items-center gap-2 font-bold text-accent" href="#">
+                        Explore all services
+                        <span
+                            class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
+                    </a>
+                </div>
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-3 reveal">
+                    <div
+                        class="group relative flex flex-col gap-6 rounded-3xl bg-nebula p-8 border border-white/5 transition-all duration-500 hover:border-accent/50 hover:bg-white/5 hover:-translate-y-2">
+                        <div
+                            class="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/30 text-accent group-hover:bg-accent group-hover:text-background-dark transition-all duration-500">
+                            <span class="material-symbols-outlined text-3xl">query_stats</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Organic Search (SEO)</h3>
+                            <p class="mt-3 text-slate-400 leading-relaxed">Dominating the search landscape through
+                                semantic optimization and technical authority.</p>
+                        </div>
+                        <ul class="mt-auto flex flex-col gap-2 text-sm text-slate-500">
+                            <li class="flex items-center gap-2"><span
+                                    class="material-symbols-outlined text-accent text-sm">check_circle</span> Keyword
+                                Mastery</li>
+                            <li class="flex items-center gap-2"><span
+                                    class="material-symbols-outlined text-accent text-sm">check_circle</span> Technical
+                                Audits</li>
+                        </ul>
+                    </div>
+                    <div
+                        class="group relative flex flex-col gap-6 rounded-3xl bg-nebula p-8 border border-white/5 transition-all duration-500 hover:border-accent/50 hover:bg-white/5 hover:-translate-y-2">
+                        <div
+                            class="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/30 text-accent group-hover:bg-accent group-hover:text-background-dark transition-all duration-500">
+                            <span class="material-symbols-outlined text-3xl">hub</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Social Storytelling</h3>
+                            <p class="mt-3 text-slate-400 leading-relaxed">Crafting narratives that don't just scroll
+                                by, but convert users into brand evangelists.</p>
+                        </div>
+                        <ul class="mt-auto flex flex-col gap-2 text-sm text-slate-500">
+                            <li class="flex items-center gap-2"><span
+                                    class="material-symbols-outlined text-accent text-sm">check_circle</span> Viral
+                                Campaigns</li>
+                            <li class="flex items-center gap-2"><span
+                                    class="material-symbols-outlined text-accent text-sm">check_circle</span> Community
+                                Growth</li>
+                        </ul>
+                    </div>
+                    <div
+                        class="group relative flex flex-col gap-6 rounded-3xl bg-nebula p-8 border border-white/5 transition-all duration-500 hover:border-accent/50 hover:bg-white/5 hover:-translate-y-2">
+                        <div
+                            class="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/30 text-accent group-hover:bg-accent group-hover:text-background-dark transition-all duration-500">
+                            <span class="material-symbols-outlined text-3xl">ads_click</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Paid Acquisition (PPC)</h3>
+                            <p class="mt-3 text-slate-400 leading-relaxed">Precision targeting for maximum ROI using
+                                predictive analytics and real-time bidding.</p>
+                        </div>
+                        <ul class="mt-auto flex flex-col gap-2 text-sm text-slate-500">
+                            <li class="flex items-center gap-2"><span
+                                    class="material-symbols-outlined text-accent text-sm">check_circle</span> ROI
+                                Obsession</li>
+                            <li class="flex items-center gap-2"><span
+                                    class="material-symbols-outlined text-accent text-sm">check_circle</span>
+                                Multi-channel Attribution</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            <section class="bg-primary/5 py-24 my-10 border-y border-white/5 reveal scroll-mt-24" id="case-studies">
+                <div class="mx-auto max-w-7xl px-6">
+                    <div class="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
+                        <div>
+                            <h2 class="text-4xl font-extrabold text-white md:text-5xl">Our Impact in <br /><span
+                                    class="text-accent">Real-Time Data</span></h2>
+                            <p class="mt-6 text-lg text-slate-400">We don't believe in vanity metrics. We measure
+                                success by the weight of your bottom line and the velocity of your growth.</p>
+                            <div class="mt-12 grid grid-cols-2 gap-8">
+                                <div class="border-l-2 border-accent pl-6">
+                                    <div class="text-4xl font-black text-white">200%</div>
+                                    <div class="mt-1 text-sm font-bold uppercase tracking-widest text-slate-500">Average
+                                        ROI</div>
+                                </div>
+                                <div class="border-l-2 border-accent pl-6">
+                                    <div class="text-4xl font-black text-white">50k+</div>
+                                    <div class="mt-1 text-sm font-bold uppercase tracking-widest text-slate-500">Leads
+                                        Generated</div>
+                                </div>
+                                <div class="border-l-2 border-accent pl-6">
+                                    <div class="text-4xl font-black text-white">150+</div>
+                                    <div class="mt-1 text-sm font-bold uppercase tracking-widest text-slate-500">Global
+                                        Brands</div>
+                                </div>
+                                <div class="border-l-2 border-accent pl-6">
+                                    <div class="text-4xl font-black text-white">98%</div>
+                                    <div class="mt-1 text-sm font-bold uppercase tracking-widest text-slate-500">Client
+                                        Retention</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="relative rounded-3xl bg-nebula p-2 border border-white/10 shadow-2xl">
+                            <div class="w-full h-80 bg-center bg-no-repeat bg-cover rounded-2xl overflow-hidden"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA2hdw9EXR2SSo6Gs_H-EH45bXlJAlxcfA05EhSkGguFlIvq9SMzX4omLJ-AAI2CYUmMyLgVXGFSmtauhKe_O4CTP702XtSRxhu6t1XcAkpkdgERWucpacuG9XAJKtt1j5L43wCPTMmxQlDHQFWWub8NKewY4VmwrO7pLyzBfcCWkBPiIVLJUOR2s0aYnJ17GGuPMAJXa8K18QOpCAH0e3gzhkIaIyEs6ahAFi4iFpBlDvVKwW4UzblRiDpI7CZ79i5BL1AvUbn-LZ9");'>
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-nebula via-transparent to-transparent">
+                                </div>
+                            </div>
+                            <div class="absolute -bottom-6 -left-6 rounded-2xl bg-accent p-6 shadow-xl hidden md:block">
+                                <span class="material-symbols-outlined text-4xl text-background-dark">trending_up</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="mx-auto max-w-7xl px-6 py-24 reveal scroll-mt-24" id="about">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-extrabold text-white">Meet Our Visionaries</h2>
+                    <p class="mt-4 text-slate-400">The architects behind the aura of digital excellence.</p>
+                </div>
+                <div class="grid grid-cols-1 gap-8 md:grid-cols-2 max-w-4xl mx-auto">
+                    <div
+                        class="group relative overflow-hidden rounded-[2rem] bg-nebula border border-white/5 p-6 transition-all hover:border-accent/30">
+                        <div class="relative h-80 w-full overflow-hidden rounded-2xl mb-6">
+                            <img src="team_member_ceo.png" alt="Sarah J. Miller"
+                                class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-background-dark/80 to-transparent"></div>
+                        </div>
+                        <h4 class="text-xl font-extrabold text-white">Sarah J. Miller</h4>
+                        <p class="text-accent font-bold text-sm uppercase tracking-widest mt-1">Founder & CEO</p>
+                        <p class="mt-4 text-slate-400 text-sm leading-relaxed">Visionary strategist with 12+ years of
+                            experience in brand transformation and digital growth.</p>
+                    </div>
+                    <div
+                        class="group relative overflow-hidden rounded-[2rem] bg-nebula border border-white/5 p-6 transition-all hover:border-accent/30">
+                        <div class="relative h-80 w-full overflow-hidden rounded-2xl mb-6">
+                            <img src="team_member_director.png" alt="Marcus Chen"
+                                class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-background-dark/80 to-transparent"></div>
+                        </div>
+                        <h4 class="text-xl font-extrabold text-white">Marcus Chen</h4>
+                        <p class="text-accent font-bold text-sm uppercase tracking-widest mt-1">Creative Director</p>
+                        <p class="mt-4 text-slate-400 text-sm leading-relaxed">Master of visual storytelling and digital
+                            aesthetics, blending art with data-driven design.</p>
+                    </div>
+                </div>
+            </section>
+            <section class="mx-auto max-w-7xl px-6 py-24 reveal">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-extrabold text-white">The Aura Effect</h2>
+                    <p class="mt-4 text-slate-400">Experience the transformation through our clients' voices.</p>
+                </div>
+                <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                    <div
+                        class="flex flex-col rounded-3xl bg-nebula p-10 border border-white/5 italic text-slate-300 leading-relaxed relative">
+                        <span
+                            class="material-symbols-outlined absolute top-6 right-8 text-primary/30 text-5xl">format_quote</span>
+                        <p class="mb-8 relative z-10">"Dream Aura didn't just manage our ads; they rebuilt our digital
+                            identity from the ground up. Our conversion rate tripled in six months."</p>
+                        <div class="mt-auto flex items-center gap-4">
+                            <div class="h-12 w-12 rounded-full bg-primary/20 bg-cover bg-center border border-accent/30"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAr02AVwRYIsfM8oKrYmdK4AKsLrfkW4j39vRq1NWipPKNCnSdsYjxjVz6yQqrhjxqYGF3SKafC5hQOfH1PueC17XUhPKcFtQCdWGPiC8wqmiaKRkJHiBBER4Qxqk5EmVRM_vK_31xQYA8iuxMAaQM6wmy-JglHRBPzkeBJx1MMMbpwV3SUQW2XpXNRJHFCYnZBlrJ4PWjzzVF55WlNw8D12-hxh7f5TqGOv44IraUFnMaa0pnltoQrqTWRvI0hZqHMLKOzc46EZmwz");'>
+                            </div>
+                            <div>
+                                <div class="text-sm font-bold text-white not-italic">Sarah J. Miller</div>
+                                <div class="text-xs text-slate-500 not-italic">CEO, Lumina Tech</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="flex flex-col rounded-3xl bg-nebula p-10 border border-white/5 italic text-slate-300 leading-relaxed relative">
+                        <span
+                            class="material-symbols-outlined absolute top-6 right-8 text-primary/30 text-5xl">format_quote</span>
+                        <p class="mb-8 relative z-10">"The level of strategic insight they provide is unparalleled. They
+                            operate as a true partner, not just another vendor."</p>
+                        <div class="mt-auto flex items-center gap-4">
+                            <div class="h-12 w-12 rounded-full bg-primary/20 bg-cover bg-center border border-accent/30"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA4HYmzKaqKmknk6l9QwRyXcre9frLxZ7LKQL-eSGGzm5SxeT4zXhMqjdEmtYEXC4l4rcLyQNEuHaCtnwKVDV8Bi0wnZQHgLMfK0ENL2hz7WWq4Py_SQ0c4sKUZ3nNERGpN7BTC789qYiLQ8B0YPzPzeDHmO9TI4xD4vuZnkkexbgCSP1bwCaz6b6dVC78cC-6y34AP6-YKK9UihkaBQVyb2V8cUQJvDybf_Z_ssdCx8UdmqUx8ODcpvdEZMZ1FBXUAO7YDNT9C9gjz");'>
+                            </div>
+                            <div>
+                                <div class="text-sm font-bold text-white not-italic">Marcus Chen</div>
+                                <div class="text-xs text-slate-500 not-italic">Marketing Director, Global Flow</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="flex flex-col rounded-3xl bg-nebula p-10 border border-white/5 italic text-slate-300 leading-relaxed relative lg:col-span-1">
+                        <span
+                            class="material-symbols-outlined absolute top-6 right-8 text-primary/30 text-5xl">format_quote</span>
+                        <p class="mb-8 relative z-10">"Our SEO presence exploded. We are now ranking for terms we
+                            thought were impossible. Truly visionary work."</p>
+                        <div class="mt-auto flex items-center gap-4">
+                            <div class="h-12 w-12 rounded-full bg-primary/20 bg-cover bg-center border border-accent/30"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAA7Yr4did7zDM76kDDgPkai6LczVHzbqjHJ5R4RM2pPjpfC3xOyeagPnzPgo71g-wGElMNVPASaYXiox6gSNkStmVpURibDeT-F_fgcs3X1weYaoej9YKklrvv5GPLmGhJGUeHX2BPFIyzQEhayF7nsvOe4ZXgQwuTwqm2-AIuvhCb_pN-PHhri9Nplm0jWyRsP6vEYL218SeohfXI-bzLSof3kuYX0XzwVY4KGjoRmfiLFqJM1R4zJU11o7wWmfegLhFLpw53EIpU");'>
+                            </div>
+                            <div>
+                                <div class="text-sm font-bold text-white not-italic">David Ross</div>
+                                <div class="text-xs text-slate-500 not-italic">Founder, Arthouse Co.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="mx-auto max-w-7xl px-6 py-24 scroll-mt-24 reveal" id="contact">
+                <div class="grid grid-cols-1 gap-12 lg:grid-cols-2">
+                    <div class="rounded-[2.5rem] bg-nebula p-8 lg:p-12 border border-white/5">
+                        <h2 class="text-3xl font-extrabold text-white mb-2">Get in Touch</h2>
+                        <p class="text-slate-400 mb-10">Tell us about your project and let's manifest your brand's
+                            future.</p>
+                        <form class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <label class="text-xs font-bold uppercase tracking-widest text-slate-500 ml-1">Full
+                                        Name</label>
+                                    <input
+                                        class="w-full rounded-xl border-white/10 bg-white/5 px-4 py-4 text-white placeholder:text-slate-600 focus:border-accent focus:ring-1 focus:ring-accent transition-all"
+                                        placeholder="John Doe" type="text" />
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-xs font-bold uppercase tracking-widest text-slate-500 ml-1">Email
+                                        Address</label>
+                                    <input
+                                        class="w-full rounded-xl border-white/10 bg-white/5 px-4 py-4 text-white placeholder:text-slate-600 focus:border-accent focus:ring-1 focus:ring-accent transition-all"
+                                        placeholder="john@company.com" type="email" />
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold uppercase tracking-widest text-slate-500 ml-1">Service
+                                    Interest</label>
+                                <select
+                                    class="w-full rounded-xl border-white/10 bg-white/5 px-4 py-4 text-white focus:border-accent focus:ring-1 focus:ring-accent transition-all appearance-none">
+                                    <option class="bg-nebula">Select a service</option>
+                                    <option class="bg-nebula">Organic Search (SEO)</option>
+                                    <option class="bg-nebula">Social Storytelling</option>
+                                    <option class="bg-nebula">Paid Acquisition (PPC)</option>
+                                    <option class="bg-nebula">Full Transformation</option>
+                                </select>
+                            </div>
+                            <div class="space-y-2">
+                                <label
+                                    class="text-xs font-bold uppercase tracking-widest text-slate-500 ml-1">Message</label>
+                                <textarea
+                                    class="w-full rounded-xl border-white/10 bg-white/5 px-4 py-4 text-white placeholder:text-slate-600 focus:border-accent focus:ring-1 focus:ring-accent transition-all"
+                                    placeholder="How can we help you?" rows="4"></textarea>
+                            </div>
+                            <button
+                                class="w-full rounded-xl bg-accent px-8 py-5 text-sm font-extrabold text-background-dark transition-all hover:shadow-[0_0_30px_rgba(0,255,255,0.4)] hover:scale-[1.01]"
+                                type="submit">
+                                Send Manifestation
+                            </button>
+                        </form>
+                    </div>
+                    <div class="flex flex-col justify-center lg:pl-12">
+                        <div class="space-y-12">
+                            <div>
+                                <span
+                                    class="inline-block rounded-full bg-accent/10 px-4 py-1 text-xs font-bold uppercase tracking-widest text-accent mb-4">Visit
+                                    Us</span>
+                                <h3 class="text-2xl font-bold text-white mb-4">Our Innovation Hub</h3>
+                                <div class="flex gap-4">
+                                    <div
+                                        class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/20 text-accent">
+                                        <span class="material-symbols-outlined">location_on</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-lg text-slate-300 leading-relaxed">
+                                            101 Market Street, Suite 400<br />
+                                            San Francisco, CA 94105<br />
+                                            United States
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <span
+                                    class="inline-block rounded-full bg-accent/10 px-4 py-1 text-xs font-bold uppercase tracking-widest text-accent mb-4">Contact
+                                    Details</span>
+                                <h3 class="text-2xl font-bold text-white mb-6">Direct Channels</h3>
+                                <div class="space-y-6">
+                                    <div class="flex items-center gap-4">
+                                        <div
+                                            class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/20 text-accent">
+                                            <span class="material-symbols-outlined">mail</span>
+                                        </div>
+                                        <a class="text-xl font-medium text-slate-300 hover:text-accent transition-colors"
+                                            href="mailto:hello@dreamaura.com">hello@dreamaura.com</a>
+                                    </div>
+                                    <div class="flex items-center gap-4">
+                                        <div
+                                            class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/20 text-accent">
+                                            <span class="material-symbols-outlined">call</span>
+                                        </div>
+                                        <a class="text-xl font-medium text-slate-300 hover:text-accent transition-colors"
+                                            href="tel:+14155550198">+1 (415) 555-0198</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pt-8 border-t border-white/5">
+                                <p class="text-sm text-slate-500 italic">"The future belongs to those who see
+                                    possibilities before they become obvious."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="mx-auto max-w-7xl px-6 py-24 reveal">
+                <div class="relative overflow-hidden rounded-[2.5rem] bg-primary px-8 py-20 text-center text-white">
+                    <div class="absolute -top-24 -left-24 h-64 w-64 rounded-full bg-accent/20 blur-[80px]"></div>
+                    <div class="absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-accent/20 blur-[80px]"></div>
+                    <div class="relative z-10">
+                        <h2 class="text-4xl font-extrabold md:text-5xl">Ready to find your Aura?</h2>
+                        <p class="mx-auto mt-6 max-w-2xl text-lg text-white/80">Join the ranks of the world's most
+                            innovative brands. Let's build your digital future together.</p>
+                        <div class="mt-10 flex flex-wrap justify-center gap-4">
+                            <button
+                                class="rounded-full bg-white px-10 py-4 text-sm font-extrabold text-primary shadow-xl transition-all hover:bg-slate-100 hover:scale-105 active:scale-95">
+                                Book a Strategy Call
+                            </button>
+                            <a class="rounded-full border-2 border-white/20 px-10 py-4 text-sm font-extrabold text-white transition-all hover:bg-white/10"
+                                href="#contact">
+                                Contact Sales
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer class="border-t border-white/5 bg-background-dark py-16 px-6 lg:px-20">
+            <div class="mx-auto max-w-7xl">
+                <div class="grid grid-cols-1 gap-12 lg:grid-cols-4">
+                    <div class="lg:col-span-1">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/20 text-accent">
+                                <span class="material-symbols-outlined text-xl">auto_awesome</span>
+                            </div>
+                            <h2 class="text-xl font-extrabold text-white">Dream Aura Events DAE</h2>
+                        </div>
+                        <p class="max-w-xs text-slate-500 leading-relaxed mb-6">
+                            A premium digital marketing agency for brands that refuse to be ordinary. Crafting digital
+                            excellence since 2018.
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="mb-6 font-bold text-white">Navigation</h4>
+                        <ul class="flex flex-col gap-4 text-sm text-slate-500">
+                            <li><a class="hover:text-accent transition-colors" href="#">Services</a></li>
+                            <li><a class="hover:text-accent transition-colors" href="#">Case Studies</a></li>
+                            <li><a class="hover:text-accent transition-colors" href="#">About</a></li>
+                            <li><a class="hover:text-accent transition-colors" href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="mb-6 font-bold text-white">Contact Info</h4>
+                        <ul class="flex flex-col gap-4 text-sm text-slate-500">
+                            <li class="flex items-start gap-2">
+                                <span class="material-symbols-outlined text-accent text-sm mt-0.5">location_on</span>
+                                <span>101 Market St, Suite 400<br />San Francisco, CA 94105</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-accent text-sm">mail</span>
+                                <a class="hover:text-accent transition-colors"
+                                    href="mailto:hello@dreamaura.com">hello@dreamaura.com</a>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-accent text-sm">call</span>
+                                <a class="hover:text-accent transition-colors" href="tel:+14155550198">+1 (415)
+                                    555-0198</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="mb-6 font-bold text-white">Connect</h4>
+                        <ul class="flex flex-col gap-4 text-sm text-slate-500">
+                            <li><a class="hover:text-accent transition-colors" href="#">LinkedIn</a></li>
+                            <li><a class="hover:text-accent transition-colors" href="#">Twitter (X)</a></li>
+                            <li><a class="hover:text-accent transition-colors" href="#">Instagram</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div
+                    class="mt-16 flex flex-col items-center justify-between gap-6 border-t border-white/5 pt-8 text-xs text-slate-600 md:flex-row">
+                    <p>© 2026 Dream Aura Events DAE. All rights reserved.</p>
+                    <div class="flex gap-8">
+                        <a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+                        <a class="hover:text-white transition-colors" href="#">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize Lenis for Smooth Scrolling
+        const lenis = new Lenis();
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // Mobile Menu Logic
+        const menuToggle = document.getElementById('menu-toggle');
+        const menuClose = document.getElementById('menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden-menu');
+            document.body.classList.toggle('overflow-hidden');
+        }
+
+        menuToggle.addEventListener('click', toggleMenu);
+        menuClose.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Reveal Animations
+        const reveals = document.querySelectorAll('.reveal');
+        reveals.forEach(el => {
+            gsap.to(el, {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: el,
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                }
+            });
+        });
+
+        // Header Background on Scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('bg-background-dark/95');
+                header.classList.add('py-3');
+                header.classList.remove('py-4');
+            } else {
+                header.classList.remove('bg-background-dark/95');
+                header.classList.remove('py-3');
+                header.classList.add('py-4');
+            }
+        });
+
+        // Form Handling
+        const contactForm = document.querySelector('form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const btn = contactForm.querySelector('button[type="submit"]');
+                const originalText = btn.textContent;
+                btn.textContent = 'Launching...';
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    btn.textContent = 'Manifested Successfully! ✨';
+                    btn.classList.replace('bg-accent', 'bg-green-500');
+                    btn.classList.add('text-white');
+                    contactForm.reset();
+
+                    setTimeout(() => {
+                        btn.textContent = originalText;
+                        btn.classList.replace('bg-green-500', 'bg-accent');
+                        btn.classList.remove('text-white');
+                        btn.disabled = false;
+                    }, 3000);
+                }, 1500);
+            });
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Dream Aura Groups | Architects of Elegance & Luxury Brand Management</title>
+    <meta name="description"
+        content="Dream Aura Groups is a premier multi-disciplinary ecosystem specializing in luxury events, cinematic production, and performance-driven digital marketing.">
+    <meta name="keywords"
+        content="luxury brand management, cinematic production, digital marketing strategy, high-end events, Dream Aura Groups">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dreamaura.group/">
+    <meta property="og:title" content="Dream Aura Groups | Architects of Elegance">
+    <meta property="og:description"
+        content="Architecting high-prestige sensory environments and cinematic brand stories.">
+    <meta property="og:image"
+        content="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23B2946A' d='M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z'/%3E%3C/svg%3E">
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+
+    <!-- Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0f1f3d",
+                        "accent-gold": "#B2946A",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#0c0e12",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Epilogue', sans-serif;
+            scroll-behavior: auto;
+        }
+
+        .premium-gradient {
+            background: radial-gradient(circle at top right, rgba(15, 31, 61, 0.05), transparent),
+                radial-gradient(circle at bottom left, rgba(178, 148, 106, 0.05), transparent);
+        }
+
+        .dark .premium-gradient {
+            background: radial-gradient(circle at top right, rgba(15, 31, 61, 0.5), transparent),
+                radial-gradient(circle at bottom left, rgba(178, 148, 106, 0.1), transparent);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .glass-nav {
+            background: rgba(12, 14, 18, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .gold-glow {
+            box-shadow: 0 0 20px rgba(178, 148, 106, 0.2);
+        }
+
+        .bento-card-inner {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .group:hover .bento-card-inner {
+            transform: scale(1.05);
+        }
+
+        /* Noise Texture */
+        .noise-overlay::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.03;
+            z-index: 9999;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0c0e12;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #B2946A;
+            border-radius: 10px;
+        }
+
+        /* Mobile Menu Animation */
+        #mobile-menu {
+            transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+            transform: translateX(100%);
+        }
+
+        #mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        /* Loading Screen */
+        #loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #0c0e12;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        #loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-logo {
+            width: 80px;
+            height: 80px;
+            animation: pulse-rotate 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-rotate {
+
+            0%,
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: scale(1.1) rotate(180deg);
+                opacity: 1;
+            }
+        }
+
+        .loader-bar {
+            width: 200px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            margin-top: 40px;
+            overflow: hidden;
+        }
+
+        .loader-bar::after {
+            content: '';
+            display: block;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #B2946A, #D4AF37);
+            animation: load 1.5s ease forwards;
+        }
+
+        @keyframes load {
+            to {
+                width: 100%;
+            }
+        }
+
+        /* 3D Grid Background */
+        .grid-bg {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(178, 148, 106, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(178, 148, 106, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            transform: perspective(500px) rotateX(60deg);
+            transform-origin: center top;
+            mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+        }
+
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #B2946A;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.3;
+            animation: float-up 15s linear infinite;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.3;
+            }
+
+            90% {
+                opacity: 0.3;
+            }
+
+            100% {
+                transform: translateY(-100vh) scale(1);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white transition-colors duration-500 premium-gradient noise-overlay font-display">
+
+    <!-- Premium Loading Screen -->
+    <div id="loader">
+        <div class="loader-logo">
+            <svg class="text-accent-gold w-full h-full" fill="none" viewBox="0 0 48 48"
+                xmlns="http://www.w3.org/2000/svg">
+                <path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor"></path>
+            </svg>
+        </div>
+        <p class="text-[10px] font-black tracking-[0.5em] uppercase text-accent-gold mt-8">Dream Aura Groups</p>
+        <div class="loader-bar"></div>
+    </div>
+
+    <div class="relative flex min-h-screen w-full flex-col">
+        <!-- Navigation Bar -->
+        <header class="fixed top-0 z-50 w-full border-b border-white/5 glass-nav transition-all duration-300">
+            <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+                <a href="index.html" class="flex items-center gap-3 group" aria-label="Dream Aura Groups Home">
+                    <div
+                        class="size-9 bg-primary dark:bg-accent-gold flex items-center justify-center rounded-lg transition-transform group-hover:rotate-12">
+                        <svg class="text-white size-6" fill="none" viewbox="0 0 48 48"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor"></path>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-black tracking-tighter uppercase dark:text-white">Dream Aura Groups</span>
+                </a>
+
+                <nav class="hidden md:flex items-center gap-10">
+                    <a class="text-sm font-bold tracking-widest uppercase hover:text-accent-gold transition-colors"
+                        href="index.html">Home</a>
+                    <a class="text-sm font-bold tracking-widest uppercase hover:text-accent-gold transition-colors"
+                        href="about.html">About</a>
+                    <button onclick="window.location.href='mailto:contact@dreamaura.group'"
+                        class="bg-accent-gold text-white px-8 py-3 rounded-full text-[10px] font-black uppercase tracking-widest hover:brightness-110 hover:scale-105 transition-all shadow-lg shadow-accent-gold/20">
+                        Work With Us
+                    </button>
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="menu-toggle" class="md:hidden flex flex-col gap-1.5 focus:outline-none"
+                    aria-label="Toggle Menu">
+                    <span class="w-6 h-0.5 bg-white"></span>
+                    <span class="w-6 h-0.5 bg-white"></span>
+                    <span class="w-4 h-0.5 bg-accent-gold ml-auto"></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Mobile Side Menu -->
+        <div id="mobile-menu"
+            class="fixed inset-0 z-[60] bg-background-dark/95 backdrop-blur-xl flex flex-col p-10 md:hidden">
+            <div class="flex justify-between items-center mb-20">
+                <span class="text-xs font-black tracking-widest uppercase text-accent-gold">Directory</span>
+                <button id="menu-close" class="text-white p-2">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="flex flex-col gap-8">
+                <a href="index.html"
+                    class="text-5xl font-black tracking-tighter hover:text-accent-gold transition-colors">Home.</a>
+                <a href="about.html"
+                    class="text-5xl font-black tracking-tighter hover:text-accent-gold transition-colors">About.</a>
+                <a href="events/index.html"
+                    class="text-5xl font-black tracking-tighter hover:text-accent-gold transition-colors">Events.</a>
+                <a href="studios/index.html"
+                    class="text-5xl font-black tracking-tighter hover:text-accent-gold transition-colors">Studios.</a>
+                <a href="marketing/index.html"
+                    class="text-5xl font-black tracking-tighter hover:text-accent-gold transition-colors">Growth.</a>
+            </div>
+            <div class="mt-auto">
+                <p class="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-6">Connect</p>
+                <div class="flex gap-6">
+                    <a href="#" class="text-white hover:text-accent-gold transition-colors">LinkedIn</a>
+                    <a href="#" class="text-white hover:text-accent-gold transition-colors">Instagram</a>
+                </div>
+            </div>
+        </div>
+
+        <main class="flex-grow pt-20">
+            <!-- Hero Section -->
+            <section class="relative min-h-[90vh] flex items-center px-6 overflow-hidden">
+                <!-- 3D Grid Background -->
+                <div class="grid-bg"></div>
+
+                <!-- Floating Particles -->
+                <div class="absolute inset-0 overflow-hidden pointer-events-none">
+                    <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+                    <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+                    <div class="particle" style="left: 35%; animation-delay: 4s;"></div>
+                    <div class="particle" style="left: 50%; animation-delay: 1s;"></div>
+                    <div class="particle" style="left: 65%; animation-delay: 3s;"></div>
+                    <div class="particle" style="left: 80%; animation-delay: 5s;"></div>
+                    <div class="particle" style="left: 90%; animation-delay: 2.5s;"></div>
+                </div>
+
+                <div class="absolute inset-0 z-0">
+                    <div class="absolute top-1/4 -right-20 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[150px] animate-pulse"
+                        style="animation-duration: 4s;">
+                    </div>
+                    <div class="absolute bottom-1/4 -left-20 w-[500px] h-[500px] bg-accent-gold/10 rounded-full blur-[120px] animate-pulse"
+                        style="animation-duration: 6s;">
+                    </div>
+                </div>
+
+                <div class="mx-auto max-w-7xl relative z-10">
+                    <div class="max-w-5xl space-y-10">
+                        <div
+                            class="reveal inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm">
+                            <span class="size-2 rounded-full bg-accent-gold animate-pulse"></span>
+                            <span class="text-[10px] font-black tracking-[0.3em] uppercase text-accent-gold">Architects
+                                of Excellence</span>
+                        </div>
+                        <h1 class="reveal text-7xl md:text-9xl font-black leading-[0.85] tracking-tighter">
+                            Architecting the <br>
+                            <span
+                                class="text-transparent bg-clip-text bg-gradient-to-r from-accent-gold to-white italic font-light">Ethereal
+                                Aura.</span>
+                        </h1>
+                        <p class="reveal max-w-2xl text-xl md:text-2xl text-slate-400 font-light leading-relaxed">
+                            A global multisector ecosystem bridging the gap between immersive experiences, high-fidelity
+                            visual production, and hyper-growth digital strategy.
+                        </p>
+                        <div class="reveal flex flex-wrap gap-8 pt-8">
+                            <button
+                                onclick="document.getElementById('subsidiaries').scrollIntoView({behavior: 'smooth'})"
+                                class="px-12 py-6 bg-primary text-white dark:bg-accent-gold dark:text-background-dark rounded-full font-black text-xs uppercase tracking-widest transition-all hover:scale-105 gold-glow">
+                                Explore Ecosystem
+                            </button>
+                            <button
+                                class="px-12 py-6 bg-white/5 dark:text-white border border-white/10 rounded-full font-black text-xs uppercase tracking-widest transition-all hover:bg-white/10">
+                                View Group Portfolio
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Bar -->
+            <section class="mx-auto max-w-7xl px-6 mb-40 reveal">
+                <div
+                    class="grid grid-cols-2 lg:grid-cols-4 gap-12 p-16 bg-white/5 rounded-[3rem] border border-white/5 backdrop-blur-sm shadow-2xl relative overflow-hidden group">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+                    </div>
+                    <div class="space-y-3 relative z-10">
+                        <p class="text-6xl font-black text-accent-gold count">500</p>
+                        <p class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Events Curated</p>
+                    </div>
+                    <div class="space-y-3 relative z-10">
+                        <p class="text-6xl font-black text-white count">1200</p>
+                        <p class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Creative Ventures
+                        </p>
+                    </div>
+                    <div class="space-y-3 relative z-10">
+                        <p class="text-6xl font-black text-accent-gold count">150</p>
+                        <p class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Awards Received</p>
+                    </div>
+                    <div class="space-y-3 relative z-10">
+                        <p class="text-6xl font-black text-white">Global</p>
+                        <p class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Operational Reach
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Subsidiaries Section -->
+            <section id="subsidiaries" class="mx-auto max-w-7xl px-6 pb-48">
+                <div class="flex flex-col md:flex-row items-end justify-between mb-24 gap-8">
+                    <div class="max-w-2xl space-y-6">
+                        <h2 class="reveal text-accent-gold text-xs font-black tracking-widest uppercase">The Pillars
+                        </h2>
+                        <h3 class="reveal text-5xl md:text-7xl font-black tracking-tighter leading-tight">Unified by
+                            Innovation.
+                            <br>Driven by <span class="italic font-light">Impact.</span>
+                        </h3>
+                    </div>
+                    <p class="reveal text-slate-500 max-w-md text-lg font-light leading-relaxed">
+                        Three specialized entities working in absolute synergy to redefine how brands resonate with
+                        their audience across physical and digital realms.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                    <!-- Events -->
+                    <div class="reveal group relative h-[650px] overflow-hidden rounded-[3rem] border border-white/5 shadow-22 transition-all hover:shadow-accent-gold/10"
+                        style="transition-delay: 100ms">
+                        <div class="absolute inset-0 z-0">
+                            <img class="bento-card-inner w-full h-full object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-1000"
+                                src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80"
+                                alt="Events">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/20 to-transparent">
+                            </div>
+                        </div>
+                        <div
+                            class="relative z-10 h-full flex flex-col justify-end p-14 bg-gradient-to-t from-background-dark/90 to-transparent">
+                            <div
+                                class="size-16 rounded-2xl bg-accent-gold/20 border border-accent-gold/30 backdrop-blur-md flex items-center justify-center mb-8 transform group-hover:-translate-y-2 transition-transform duration-500">
+                                <span class="material-symbols-outlined text-accent-gold text-3xl">auto_awesome</span>
+                            </div>
+                            <h4 class="text-4xl font-black tracking-tight text-white mb-6">Dream Aura <br>Events</h4>
+                            <p
+                                class="text-slate-400 text-base font-light mb-10 max-h-0 overflow-hidden group-hover:max-h-32 transition-all duration-1000 ease-in-out">
+                                Architecting high-prestige sensory environments and destination galas for the world's
+                                most discerning brands.
+                            </p>
+                            <a href="events/index.html"
+                                class="flex items-center gap-6 text-accent-gold font-black text-xs uppercase tracking-widest group/link">
+                                Explore Subsidiary
+                                <span
+                                    class="material-symbols-outlined text-xl transition-transform group-hover/link:translate-x-4">east</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Studios -->
+                    <div class="reveal group relative h-[650px] overflow-hidden rounded-[3rem] border border-white/5 shadow-22 transition-all hover:shadow-white/5"
+                        style="transition-delay: 200ms">
+                        <div class="absolute inset-0 z-0">
+                            <img class="bento-card-inner w-full h-full object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-1000"
+                                src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&q=80"
+                                alt="Studios">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/20 to-transparent">
+                            </div>
+                        </div>
+                        <div
+                            class="relative z-10 h-full flex flex-col justify-end p-14 bg-gradient-to-t from-background-dark/90 to-transparent">
+                            <div
+                                class="size-16 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md flex items-center justify-center mb-8 transform group-hover:-translate-y-2 transition-transform duration-500">
+                                <span class="material-symbols-outlined text-white text-3xl">videocam</span>
+                            </div>
+                            <h4 class="text-4xl font-black tracking-tight text-white mb-6">Dream Aura <br>Studios</h4>
+                            <p
+                                class="text-slate-400 text-base font-light mb-10 max-h-0 overflow-hidden group-hover:max-h-32 transition-all duration-1000 ease-in-out">
+                                Capturing the ethereal through high-fidelity visual narratives, editorial production,
+                                and cinematic brand stories.
+                            </p>
+                            <a href="studios/index.html"
+                                class="flex items-center gap-6 text-white font-black text-xs uppercase tracking-widest group/link">
+                                View Portfolio
+                                <span
+                                    class="material-symbols-outlined text-xl transition-transform group-hover/link:translate-x-4">east</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Marketing -->
+                    <div class="reveal group relative h-[650px] overflow-hidden rounded-[3rem] border border-white/5 shadow-22 transition-all hover:shadow-accent-gold/10"
+                        style="transition-delay: 300ms">
+                        <div class="absolute inset-0 z-0">
+                            <img class="bento-card-inner w-full h-full object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-1000"
+                                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80"
+                                alt="Marketing">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/20 to-transparent">
+                            </div>
+                        </div>
+                        <div
+                            class="relative z-10 h-full flex flex-col justify-end p-14 bg-gradient-to-t from-background-dark/90 to-transparent">
+                            <div
+                                class="size-16 rounded-2xl bg-accent-gold/20 border border-accent-gold/30 backdrop-blur-md flex items-center justify-center mb-8 transform group-hover:-translate-y-2 transition-transform duration-500">
+                                <span class="material-symbols-outlined text-accent-gold text-3xl">monitoring</span>
+                            </div>
+                            <h4 class="text-4xl font-black tracking-tight text-white mb-6">Dream Aura <br>Marketing</h4>
+                            <p
+                                class="text-slate-400 text-base font-light mb-10 max-h-0 overflow-hidden group-hover:max-h-32 transition-all duration-1000 ease-in-out">
+                                Performance-engineered strategies and data-driven scaling for luxury brands ready to
+                                dominate the digital landscape.
+                            </p>
+                            <a href="marketing/index.html"
+                                class="flex items-center gap-6 text-accent-gold font-black text-xs uppercase tracking-widest group/link">
+                                Launch Strategy
+                                <span
+                                    class="material-symbols-outlined text-xl transition-transform group-hover/link:translate-x-4">east</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Final CTA -->
+            <section class="py-48 px-6 relative overflow-hidden">
+                <div class="absolute inset-0 bg-white/5 backdrop-blur-3xl"></div>
+                <!-- Animating Background Shape -->
+                <div
+                    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-accent-gold/5 rounded-full blur-[160px] animate-pulse">
+                </div>
+
+                <div class="max-w-4xl mx-auto text-center relative z-10 space-y-16">
+                    <h2 class="reveal text-6xl md:text-8xl font-black tracking-tighter leading-none">Ready to curate
+                        your <span class="text-accent-gold">distinction?</span></h2>
+                    <p class="reveal text-slate-400 text-2xl font-light">Our partnership selection is now open for Q1
+                        2026 global commissions.</p>
+
+                    <form id="cta-form" class="reveal flex flex-col sm:flex-row justify-center gap-6 pt-4">
+                        <input type="email" required placeholder="Professional Email"
+                            class="px-10 py-6 rounded-full bg-white/5 border border-white/10 text-white min-w-[350px] focus:outline-none focus:ring-1 focus:ring-accent-gold transition-all backdrop-blur-md">
+                        <button type="submit"
+                            class="px-12 py-6 bg-accent-gold text-background-dark rounded-full font-black text-xs uppercase tracking-widest hover:scale-105 active:scale-95 transition-all gold-glow">
+                            Request Private Briefing
+                        </button>
+                    </form>
+                    <div id="form-success" class="hidden text-accent-gold font-bold animate-bounce pt-8">
+                        Inquiry received. A strategist will contact you shortly.
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-background-dark border-t border-white/5 py-32 px-6">
+            <div class="mx-auto max-w-7xl">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-24 mb-24">
+                    <div class="md:col-span-2 space-y-10">
+                        <div class="flex items-center gap-4">
+                            <div class="size-12 bg-accent-gold flex items-center justify-center rounded-2xl">
+                                <svg class="text-white size-8" fill="none" viewbox="0 0 48 48"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h2 class="text-3xl font-black tracking-tighter uppercase">Dream Aura</h2>
+                        </div>
+                        <p class="text-slate-500 max-w-sm text-lg font-light leading-relaxed">
+                            A multidisciplinary ecosystem of luxury brands. We architect experiences, produce cinematic
+                            narratives, and scale digital futures.
+                        </p>
+                        <div class="flex gap-8 pt-4">
+                            <a href="#"
+                                class="text-slate-400 hover:text-accent-gold transition-all hover:-translate-y-1"
+                                aria-label="Global Presence"><span
+                                    class="material-symbols-outlined text-3xl">public</span></a>
+                            <a href="#"
+                                class="text-slate-400 hover:text-accent-gold transition-all hover:-translate-y-1"
+                                aria-label="Visual Gallery"><span
+                                    class="material-symbols-outlined text-3xl">camera</span></a>
+                            <a href="#"
+                                class="text-slate-400 hover:text-accent-gold transition-all hover:-translate-y-1"
+                                aria-label="Brand Strategy"><span
+                                    class="material-symbols-outlined text-3xl">monitoring</span></a>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-black text-xs uppercase tracking-[0.4em] mb-12">Subsidiaries</h4>
+                        <ul class="space-y-8 text-slate-500 font-medium text-base">
+                            <li><a class="hover:text-accent-gold transition-colors" href="events/index.html">Aura
+                                    Events</a></li>
+                            <li><a class="hover:text-accent-gold transition-colors" href="studios/index.html">Aura
+                                    Studios</a></li>
+                            <li><a class="hover:text-accent-gold transition-colors" href="marketing/index.html">Aura
+                                    Marketing</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-black text-xs uppercase tracking-[0.4em] mb-12">The Group</h4>
+                        <ul class="space-y-8 text-slate-500 font-medium text-base">
+                            <li><a class="hover:text-accent-gold transition-colors" href="about.html">Architecture</a>
+                            </li>
+                            <li><a class="hover:text-accent-gold transition-colors" href="#">Governance</a></li>
+                            <li><a class="hover:text-accent-gold transition-colors" href="#">Inquiries</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div
+                    class="pt-24 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-12">
+                    <p class="text-slate-600 text-[11px] font-black uppercase tracking-[0.3em]">© 2026 Dream Aura Group
+                        Holdings. All rights reserved.</p>
+                    <div class="flex gap-16">
+                        <a href="#"
+                            class="text-slate-600 hover:text-white transition-colors text-[11px] font-black uppercase tracking-[0.3em]">Privacy</a>
+                        <a href="#"
+                            class="text-slate-600 hover:text-white transition-colors text-[11px] font-black uppercase tracking-[0.3em]">Ethics</a>
+                        <a href="#"
+                            class="text-slate-600 hover:text-white transition-colors text-[11px] font-black uppercase tracking-[0.3em]">Legal</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                if (loader) {
+                    loader.classList.add('hidden');
+                }
+            }, 1800);
+        });
+
+        // Initialize Lenis
+        const lenis = new Lenis();
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Reveal effect with stagger
+        const reveals = document.querySelectorAll('.reveal');
+        reveals.forEach((el, i) => {
+            gsap.to(el, {
+                opacity: 1,
+                y: 0,
+                duration: 1.2,
+                delay: i * 0.05,
+                ease: "power4.out",
+                scrollTrigger: {
+                    trigger: el,
+                    start: "top 90%",
+                    toggleActions: "play none none none"
+                }
+            });
+        });
+
+        // Stats counter animation
+        const counts = document.querySelectorAll('.count');
+        counts.forEach(counter => {
+            const target = +counter.innerText;
+            gsap.from(counter, {
+                innerText: 0,
+                duration: 2.5,
+                snap: { innerText: 1 },
+                scrollTrigger: {
+                    trigger: counter,
+                    start: "top 90%"
+                }
+            });
+        });
+
+        // Parallax cursor effect on hero orbs
+        document.addEventListener('mousemove', (e) => {
+            const orbs = document.querySelectorAll('.absolute.blur-\\[150px\\], .absolute.blur-\\[120px\\]');
+            const x = (e.clientX / window.innerWidth - 0.5) * 30;
+            const y = (e.clientY / window.innerHeight - 0.5) * 30;
+
+            orbs.forEach((orb, i) => {
+                const factor = i === 0 ? 1 : -1;
+                gsap.to(orb, {
+                    x: x * factor,
+                    y: y * factor,
+                    duration: 1,
+                    ease: "power2.out"
+                });
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('py-4', 'bg-background-dark/95');
+                header.classList.remove('py-5', 'glass-nav');
+            } else {
+                header.classList.remove('py-4', 'bg-background-dark/95');
+                header.classList.add('py-5', 'glass-nav');
+            }
+        });
+
+        // Mobile Menu Logic
+        const menuToggle = document.getElementById('menu-toggle');
+        const menuClose = document.getElementById('menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            lenis.stop();
+        });
+
+        menuClose.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            lenis.start();
+        });
+
+        // Form Submission Simulation
+        const ctaForm = document.getElementById('cta-form');
+        const successMsg = document.getElementById('form-success');
+
+        ctaForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = ctaForm.querySelector('button');
+            btn.innerHTML = '<span class="animate-pulse">Processing...</span>';
+            ctaForm.style.pointerEvents = 'none';
+
+            setTimeout(() => {
+                ctaForm.classList.add('hidden');
+                successMsg.classList.remove('hidden');
+                gsap.from(successMsg, { opacity: 0, y: 20, duration: 0.5 });
+            }, 1500);
+        });
+
+        // Subsidiary cards tilt effect
+        const cards = document.querySelectorAll('.bento-card-inner');
+        cards.forEach(card => {
+            card.parentElement.addEventListener('mousemove', (e) => {
+                const rect = card.parentElement.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+
+                gsap.to(card, {
+                    rotateX: rotateX,
+                    rotateY: rotateY,
+                    duration: 0.3,
+                    ease: "power2.out"
+                });
+            });
+
+            card.parentElement.addEventListener('mouseleave', () => {
+                gsap.to(card, {
+                    rotateX: 0,
+                    rotateY: 0,
+                    duration: 0.5,
+                    ease: "power2.out"
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

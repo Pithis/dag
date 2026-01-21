@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Bespoke Services | Dream Aura Events</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#E0C782",
+                        "accent-gold": "#E0C782",
+                        "background-light": "#fbfaf9",
+                        "background-dark": "#0c0e10",
+                        "surface-dark": "#16191c",
+                    },
+                    fontFamily: {
+                        "display": ["Playfair Display", "serif"],
+                        "sans": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background-dark text-white transition-colors duration-500">
+    <!-- Header -->
+    <header class="fixed top-0 w-full z-50 transition-all duration-500 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <div
+                    class="size-10 bg-primary flex items-center justify-center rounded-xl text-background-dark shadow-lg shadow-primary/20">
+                    <span class="material-symbols-outlined text-2xl">auto_awesome</span>
+                </div>
+                <a href="index.html" class="text-2xl font-display font-bold tracking-tight uppercase gold-text">Dream
+                    Aura</a>
+            </div>
+            <nav class="hidden md:flex items-center gap-10">
+                <a class="text-sm font-semibold tracking-wide hover:text-accent-gold transition-colors"
+                    href="index.html">Home</a>
+                <a class="text-sm font-semibold tracking-wide hover:text-accent-gold transition-colors"
+                    href="portfolio.html">Portfolio</a>
+                <a class="text-sm font-semibold tracking-wide text-accent-gold" href="service.html">Services</a>
+                <a class="text-sm font-semibold tracking-wide hover:text-accent-gold transition-colors"
+                    href="about.html">About</a>
+                <a class="text-sm font-semibold tracking-wide hover:text-accent-gold transition-colors"
+                    href="contact.html">Contact</a>
+            </nav>
+            <button onclick="window.location.href='contact.html'"
+                class="bg-primary hover:bg-primary/90 text-background-dark px-8 py-3 rounded-full text-xs font-bold uppercase tracking-widest transition-all btn-glow">
+                Book a Consult
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Service Hero -->
+        <section class="pt-40 pb-24 px-6 max-w-7xl mx-auto text-center reveal">
+            <span class="text-primary font-bold tracking-[0.5em] text-[10px] uppercase mb-6 block">Our Craft</span>
+            <h1 class="text-6xl md:text-8xl font-display font-bold leading-none mb-12">The Suite of <br><span
+                    class="italic font-light">Exclusivity</span></h1>
+            <p class="text-xl text-slate-500 max-w-2xl mx-auto font-light leading-relaxed">
+                Beyond planning, we offer institutionalized elegance. Our services are tailored commissions designed to
+                redefine the boundaries of event architecture.
+            </p>
+        </section>
+
+        <!-- Service Categories -->
+        <section class="py-24 px-6 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 gap-32">
+                <!-- Service 1 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center reveal">
+                    <div class="order-2 lg:order-1">
+                        <div class="flex items-center gap-4 mb-8">
+                            <span class="text-accent-gold text-4xl font-display font-bold italic">01</span>
+                            <div class="h-px flex-grow bg-white/10"></div>
+                        </div>
+                        <h2 class="text-4xl md:text-5xl font-display font-bold mb-8">Bespoke Wedding <br>Commissions
+                        </h2>
+                        <ul class="space-y-6 text-slate-400 font-light text-lg list-none">
+                            <li class="flex items-start gap-4"><span
+                                    class="material-symbols-outlined text-primary text-sm mt-1">diamond</span>
+                                Architectural spatial design & 3D floorplan rendering</li>
+                            <li class="flex items-start gap-4"><span
+                                    class="material-symbols-outlined text-primary text-sm mt-1">diamond</span> Global
+                                high-end vendor procurement (Michelin Chefs, Couture Florals)</li>
+                            <li class="flex items-start gap-4"><span
+                                    class="material-symbols-outlined text-primary text-sm mt-1">diamond</span>
+                                Concierge-level guest management & travel orchestration</li>
+                            <li class="flex items-start gap-4"><span
+                                    class="material-symbols-outlined text-primary text-sm mt-1">diamond</span> On-site
+                                white-glove execution & timeline precision</li>
+                        </ul>
+                    </div>
+                    <div class="order-1 lg:order-2 rounded-[3rem] overflow-hidden aspect-video shadow-3xl group">
+                        <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&q=80"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
+                            alt="Wedding">
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center reveal">
+                    <div class="rounded-[3rem] overflow-hidden aspect-video shadow-3xl group">
+                        <img src="https://images.unsplash.com/photo-1540575861501-7c0011e7398a?auto=format&fit=crop&q=80"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
+                            alt="Corporate">
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-4 mb-8">
+                            <span class="text-accent-gold text-4xl font-display font-bold italic">02</span>
+                            <div class="h-px flex-grow bg-white/10"></div>
+                        </div>
+                        <h2 class="text-4xl md:text-5xl font-display font-bold mb-8">Brand Activations <br>& Corporate
+                            Galas</h2>
+                        <ul class="space-y-6 text-slate-400 font-light text-lg list-none">
+                            <li class="flex items-start gap-4"><span
+                                    class="material-symbols-outlined text-primary text-sm mt-1">token</span> Strategic
+                                brand narrative integration</li>
+                            <li class="flex items-start gap-4"><span
+                                    class="material-symbols-outlined text-primary text-sm mt-1">token</span> Immersive
+                                technology & AV orchestration</li>
+                            <li class="flex items-start gap-4"><span
+                                    class="material-symbols-outlined text-primary text-sm mt-1">token</span>
+                                PR-optimized visual design</li>
+                            <li class="flex items-start gap-4"><span
+                                    class="material-symbols-outlined text-primary text-sm mt-1">token</span>
+                                ESG-compliant high-impact catering</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center reveal">
+                    <div class="order-2 lg:order-1">
+                        <div class="flex items-center gap-4 mb-8">
+                            <span class="text-accent-gold text-4xl font-display font-bold italic">03</span>
+                            <div class="h-px flex-grow bg-white/10"></div>
+                        </div>
+                        <h2 class="text-4xl md:text-5xl font-display font-bold mb-8">Private Estates <br>& Soirées</h2>
+                        <ul class="space-y-6 text-slate-400 font-light text-lg list-none">
+                            <li class="flex items-start gap-4"><span
+                                    class="material-symbols-outlined text-primary text-sm mt-1">temp_preferences_custom</span>
+                                Sensory atmosphere curation (Scent, Sound, Tactile)</li>
+                            <li class="flex items-start gap-4"><span
+                                    class="material-symbols-outlined text-primary text-sm mt-1">temp_preferences_custom</span>
+                                Discrete private management for high-profile clients</li>
+                            <li class="flex items-start gap-4"><span
+                                    class="material-symbols-outlined text-primary text-sm mt-1">temp_preferences_custom</span>
+                                Bespoke entertainment procurement</li>
+                        </ul>
+                    </div>
+                    <div class="order-1 lg:order-2 rounded-[3rem] overflow-hidden aspect-video shadow-3xl group">
+                        <img src="https://images.unsplash.com/photo-1530103043960-ef38714abb15?auto=format&fit=crop&q=80"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
+                            alt="Soiree">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-surface-dark py-24 mt-32 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-display font-bold mb-8">Ready to architect your story?</h2>
+            <button onclick="window.location.href='contact.html'"
+                class="bg-primary text-white px-12 py-5 rounded-full font-bold uppercase tracking-widest text-[10px] hover:scale-105 transition-all mb-16">Get
+                in Touch</button>
+            <p class="text-[10px] uppercase tracking-[0.5em] text-slate-600">© 2024 Dream Aura Events. Defined by
+                Elegance.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Photography Services & Pricing | Dream Aura Studios</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;700;800;900&family=Noto+Sans:wght@400;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script src="script.js" defer></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#30656e",
+                        "accent-gold": "#C4B89F",
+                        "background-light": "#f6f7f7",
+                        "background-dark": "#111418",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }
+
+        .aura-glow {
+            background: radial-gradient(circle at 50% 50%, rgba(48, 101, 110, 0.15) 0%, transparent 70%);
+        }
+
+        .card-overlay {
+            background: linear-gradient(to bottom, rgba(17, 20, 24, 0.2) 0%, rgba(17, 20, 24, 0.95) 100%);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-white selection:bg-primary/30">
+    <div class="relative flex min-h-screen flex-col overflow-x-hidden">
+        <!-- Aura Ambient Background -->
+        <div class="fixed inset-0 pointer-events-none aura-glow z-0"></div>
+        <!-- TopNavBar Component -->
+        <header
+            class="fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b border-white/5 bg-background-dark/80 backdrop-blur-md">
+            <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+                <div class="flex items-center gap-3 group cursor-pointer" onclick="window.location.href='index.html'">
+                    <div
+                        class="relative size-8 flex items-center justify-center border border-accent-gold/40 rounded-full">
+                        <span
+                            class="material-symbols-outlined text-accent-gold text-lg group-hover:rotate-180 transition-transform duration-700">flare</span>
+                        <div class="absolute inset-0 bg-accent-gold/10 blur-md rounded-full"></div>
+                    </div>
+                    <h1 class="text-xl font-bold tracking-tighter uppercase text-white">Dream Aura <span
+                            class="font-light text-accent-gold/80">Studios</span></h1>
+                </div>
+                <nav class="hidden md:flex items-center gap-10">
+                    <a class="text-sm font-medium tracking-widest uppercase hover:text-accent-gold transition-colors"
+                        href="about.html">About</a>
+                    <a class="text-sm font-medium tracking-widest uppercase hover:text-accent-gold transition-colors"
+                        href="gallery.html">Gallery</a>
+                    <a class="text-sm font-medium tracking-widest uppercase hover:text-accent-gold transition-colors"
+                        href="services.html">Services</a>
+                    <a href="contact.html"
+                        class="bg-primary hover:bg-primary/90 text-white px-6 py-2 rounded-full text-xs font-bold tracking-[0.2em] uppercase transition-all shadow-lg shadow-primary/20">
+                        Inquire
+                    </a>
+                </nav>
+                <button class="md:hidden text-white">
+                    <span class="material-symbols-outlined text-3xl">menu</span>
+                </button>
+            </div>
+        </header>
+        <main class="relative z-10 flex-1 flex flex-col items-center">
+            <!-- Headline & Intro Section -->
+            <section class="max-w-[960px] w-full pt-20 pb-16 px-6 text-center">
+                <span class="text-accent-gold text-xs font-bold tracking-[0.3em] uppercase mb-4 block">Ethereal
+                    Experiences</span>
+                <h1 class="text-white text-5xl md:text-7xl font-black leading-tight tracking-tight mb-6">
+                    Capturing Your Essence
+                </h1>
+                <p class="text-white/60 text-lg md:text-xl font-light max-w-2xl mx-auto leading-relaxed">
+                    A cinematic journey through light and soul. We translate the whispers of the spirit into timeless
+                    visual narratives.
+                </p>
+            </section>
+            <!-- Pricing Cards Section -->
+            <section class="max-w-[1200px] w-full px-6 py-12">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Card 1: The Ethereal Session -->
+                    <div
+                        class="group relative flex flex-col rounded-xl overflow-hidden border border-white/5 bg-[#1e2324] transition-all hover:border-primary/50">
+                        <div class="h-64 overflow-hidden">
+                            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                data-alt="Dreamy outdoor portrait in soft natural light"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkLg1DVQXzjxH9RX2HFtXw9oRJcyRiqOByEJC1XhYVkSu1dlnoDcWdN14Efy-blDD5jg25Aaki-8AxF5_i_dQNbt2I_R7sR14smwXTRwMURHy5eNm0Y6zTbAl2aCRNrzYR0ZQdCckCL6BUVa5VVcnzrgG7V_yuAlNuX5d9U8gAILnROhemtaQLVstCbG5aqTMva7NVQ2R0AuSQxnRrP7kSZdrfpTuXLJH1YU6wmVJgmoyqHMmosQMOYhUfoBJMlEbPmLhgNkq-FOY" />
+                        </div>
+                        <div class="absolute inset-0 card-overlay pointer-events-none"></div>
+                        <div class="relative p-8 flex flex-col flex-1">
+                            <h3 class="text-2xl font-black tracking-wider uppercase mb-2">The Ethereal</h3>
+                            <div class="flex items-baseline gap-2 mb-8">
+                                <span class="text-4xl font-bold text-accent-gold">$450</span>
+                                <span class="text-white/40 text-xs uppercase tracking-widest">Base Session</span>
+                            </div>
+                            <ul class="flex flex-col gap-4 mb-10 flex-1">
+                                <li class="flex items-center gap-3 text-sm font-light text-white/80">
+                                    <span class="material-symbols-outlined text-primary">schedule</span> 1.5 Hour
+                                    Session
+                                </li>
+                                <li class="flex items-center gap-3 text-sm font-light text-white/80">
+                                    <span class="material-symbols-outlined text-primary">auto_fix_high</span> 12
+                                    Fine-Art Edits
+                                </li>
+                                <li class="flex items-center gap-3 text-sm font-light text-white/80">
+                                    <span class="material-symbols-outlined text-primary">wb_sunny</span> Natural Light
+                                    Focus
+                                </li>
+                                <li class="flex items-center gap-3 text-sm font-light text-white/80">
+                                    <span class="material-symbols-outlined text-primary">cloud_done</span> Private
+                                    Online Gallery
+                                </li>
+                            </ul>
+                            <button
+                                class="w-full py-4 bg-white/5 hover:bg-primary text-white border border-white/10 text-xs font-bold uppercase tracking-widest transition-all rounded-lg">
+                                Book This Session
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Card 2: The Aura Collection (Popular) -->
+                    <div
+                        class="group relative flex flex-col rounded-xl overflow-hidden border-2 border-primary bg-[#1e2324] scale-105 z-20 shadow-2xl shadow-primary/20">
+                        <div class="absolute top-4 right-4 z-30">
+                            <span
+                                class="bg-primary px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest">Most
+                                Popular</span>
+                        </div>
+                        <div class="h-64 overflow-hidden">
+                            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                data-alt="Conceptual fashion photography with artistic lighting"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW14Is_K_DlF-GHfXQpLZbwKMiwb6WDghl7HZjpeGoXnmiy8j3gYa2jFZIU4oPokREUh7ouL_sNxfG9eVOCxt6LOyim4bCh6yNryvrs5g2UktTO5q77-Ms7qxHhCIlFgvhntxAPJg-6t9JzQe_p2yMmwVY_2UlJ2gI315YcDj9kjslO2GVtR5Nbwh9YBPSb3x5SbUtaYvw8rAGIbI1B8KWnq9cxH-ozkaBTwarHpDBQ0bKZMHVIGP3tdrLDjo582NfysS1lYYf5uM" />
+                        </div>
+                        <div class="absolute inset-0 card-overlay pointer-events-none"></div>
+                        <div class="relative p-8 flex flex-col flex-1">
+                            <h3 class="text-2xl font-black tracking-wider uppercase mb-2">The Aura</h3>
+                            <div class="flex items-baseline gap-2 mb-8">
+                                <span class="text-4xl font-bold text-accent-gold">$850</span>
+                                <span class="text-white/40 text-xs uppercase tracking-widest">Signature
+                                    Experience</span>
+                            </div>
+                            <ul class="flex flex-col gap-4 mb-10 flex-1">
+                                <li class="flex items-center gap-3 text-sm font-light text-white/80">
+                                    <span class="material-symbols-outlined text-primary">schedule</span> 3 Hour Session
+                                </li>
+                                <li class="flex items-center gap-3 text-sm font-light text-white/80">
+                                    <span class="material-symbols-outlined text-primary">auto_fix_high</span> 30
+                                    Masterful Edits
+                                </li>
+                                <li class="flex items-center gap-3 text-sm font-light text-white/80">
+                                    <span class="material-symbols-outlined text-primary">palette</span> Stylized Art
+                                    Direction
+                                </li>
+                                <li class="flex items-center gap-3 text-sm font-light text-white/80">
+                                    <span class="material-symbols-outlined text-primary">styler</span> 3 Wardrobe
+                                    Changes
+                                </li>
+                                <li class="flex items-center gap-3 text-sm font-light text-white/80">
+                                    <span class="material-symbols-outlined text-primary">print</span> Full Print Rights
+                                </li>
+                            </ul>
+                            <button
+                                class="w-full py-4 bg-primary hover:brightness-110 text-white text-xs font-bold uppercase tracking-widest transition-all rounded-lg">
+                                Book This Session
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Card 3: The Dreamscape Narrative -->
+                    <div
+                        class="group relative flex flex-col rounded-xl overflow-hidden border border-white/5 bg-[#1e2324] transition-all hover:border-primary/50">
+                        <div class="h-64 overflow-hidden">
+                            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                data-alt="Cinematic landscape and model photography"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn1xNNmNFnakN8FzWVsBt2xMnERq3H3ltmTW9sA18jRJeQQcUySC_wmHRTGFaqXo9GpMcxtDBLE4wADgf6XJpw5CL6Vj77ucVoNN6UK5oHu6Qq83xdc9br4dyxq87Wg65li5A7b5jRSDDVTs10LBDVO0EsoR_vEQ0CWib3WoOtiX1nNOKQZiD-ey6l_Zu-hYRdK78R2a1YC8Wy5rmEK4jhHPptrPHG5VfhQUUz4gVluVRK5jyKP8U_XnJYgeML5oNFoxsUNMFTMoY" />
+                        </div>
+                        <div class="absolute inset-0 card-overlay pointer-events-none"></div>
+                        <div class="relative p-8 flex flex-col flex-1">
+                            <h3 class="text-2xl font-black tracking-wider uppercase mb-2 text-white">Dreamscape</h3>
+                            <div class="flex items-baseline gap-2 mb-8">
+                                <span class="text-4xl font-bold text-accent-gold">$1,500</span>
+                                <span class="text-white/40 text-xs uppercase tracking-widest">Full Narrative</span>
+                            </div>
+                            <ul class="flex flex-col gap-4 mb-10 flex-1">
+                                <li class="flex items-center gap-3 text-sm font-light text-white/80">
+                                    <span class="material-symbols-outlined text-primary">history_edu</span>
+                                    Storyboarding Session
+                                </li>
+                                <li class="flex items-center gap-3 text-sm font-light text-white/80">
+                                    <span class="material-symbols-outlined text-primary">schedule</span> Full Day
+                                    Production
+                                </li>
+                                <li class="flex items-center gap-3 text-sm font-light text-white/80">
+                                    <span class="material-symbols-outlined text-primary">movie</span> Cinematic Short
+                                    Film (1m)
+                                </li>
+                                <li class="flex items-center gap-3 text-sm font-light text-white/80">
+                                    <span class="material-symbols-outlined text-primary">menu_book</span> Premium Linen
+                                    Photo Book
+                                </li>
+                                <li class="flex items-center gap-3 text-sm font-light text-white/80">
+                                    <span class="material-symbols-outlined text-primary">auto_fix_high</span> 60
+                                    Advanced Edits
+                                </li>
+                            </ul>
+                            <button
+                                class="w-full py-4 bg-white/5 hover:bg-primary text-white border border-white/10 text-xs font-bold uppercase tracking-widest transition-all rounded-lg">
+                                Book This Session
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Standard Inclusions SectionHeader -->
+            <section class="max-w-[1200px] w-full px-6 py-20 mt-10">
+                <div class="border-t border-white/10 pt-16 grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div>
+                        <h2 class="text-3xl font-bold tracking-tight mb-6">Standard Inclusions</h2>
+                        <p class="text-white/50 font-light leading-relaxed mb-8">
+                            Regardless of the collection you choose, every Dream Aura experience is built on a
+                            foundation of quality and soul. We ensure every technical detail is handled so you can focus
+                            on being present in the moment.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="flex flex-col gap-2 p-4 border border-white/5 rounded-lg bg-white/[0.02]">
+                            <span class="material-symbols-outlined text-primary">photo_library</span>
+                            <h4 class="text-sm font-bold uppercase tracking-wider">Online Gallery</h4>
+                            <p class="text-xs text-white/40 font-light">High-speed download and secure 1-year backup.
+                            </p>
+                        </div>
+                        <div class="flex flex-col gap-2 p-4 border border-white/5 rounded-lg bg-white/[0.02]">
+                            <span class="material-symbols-outlined text-primary">verified</span>
+                            <h4 class="text-sm font-bold uppercase tracking-wider">Print License</h4>
+                            <p class="text-xs text-white/40 font-light">Personal rights to print at your preferred lab.
+                            </p>
+                        </div>
+                        <div class="flex flex-col gap-2 p-4 border border-white/5 rounded-lg bg-white/[0.02]">
+                            <span class="material-symbols-outlined text-primary">chat</span>
+                            <h4 class="text-sm font-bold uppercase tracking-wider">Pre-Shoot Sync</h4>
+                            <p class="text-xs text-white/40 font-light">Vision planning and wardrobe consultation.</p>
+                        </div>
+                        <div class="flex flex-col gap-2 p-4 border border-white/5 rounded-lg bg-white/[0.02]">
+                            <span class="material-symbols-outlined text-primary">speed</span>
+                            <h4 class="text-sm font-bold uppercase tracking-wider">Fast Delivery</h4>
+                            <p class="text-xs text-white/40 font-light">Sneak peeks in 48h, full gallery in 3 weeks.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- Footer -->
+        <footer class="w-full bg-background-dark border-t border-white/5 py-12 px-6">
+            <div class="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="flex items-center gap-3 opacity-50">
+                    <div class="size-6">
+                        <svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M47.2426 24L24 47.2426L0.757355 24L24 0.757355L47.2426 24ZM12.2426 21H35.7574L24 9.24264L12.2426 21Z"
+                                fill="currentColor"></path>
+                        </svg>
+                    </div>
+                    <span class="text-sm font-bold uppercase tracking-[0.2em]">Dream Aura Studios</span>
+                </div>
+                <div class="text-white/30 text-[10px] uppercase tracking-widest">
+                    © 2024 Dream Aura Studios. All Rights Reserved.
+                </div>
+                <div class="flex gap-6">
+                    <a class="text-white/40 hover:text-primary transition-colors" href="#"><span
+                            class="material-symbols-outlined">camera</span></a>
+                    <a class="text-white/40 hover:text-primary transition-colors" href="#"><span
+                            class="material-symbols-outlined">share</span></a>
+                    <a class="text-white/40 hover:text-primary transition-colors" href="#"><span
+                            class="material-symbols-outlined">mail</span></a>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>

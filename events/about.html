@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta name="description"
+        content="Discover the heritage of Dream Aura Events. Over a decade of architecting atmosphere and luxury experiences for the world's most discerning guests.">
+    <title>The Heritage | Dream Aura Events</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#E0C782",
+                        "accent-gold": "#E0C782",
+                        "background-light": "#fbfaf9",
+                        "background-dark": "#0c0e10",
+                        "surface-dark": "#16191c",
+                    },
+                    fontFamily: {
+                        "display": ["Playfair Display", "serif"],
+                        "sans": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background-dark text-white transition-colors duration-500">
+    <!-- Header -->
+    <header class="fixed top-0 w-full z-50 transition-all duration-500 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <div
+                    class="size-10 bg-primary flex items-center justify-center rounded-xl text-background-dark shadow-lg shadow-primary/20">
+                    <span class="material-symbols-outlined text-2xl">auto_awesome</span>
+                </div>
+                <a href="index.html" class="text-2xl font-display font-bold tracking-tight uppercase gold-text">Dream
+                    Aura</a>
+            </div>
+            <nav class="hidden md:flex items-center gap-10">
+                <a class="text-sm font-semibold tracking-wide hover:text-accent-gold transition-colors"
+                    href="index.html">Home</a>
+                <a class="text-sm font-semibold tracking-wide hover:text-accent-gold transition-colors"
+                    href="portfolio.html">Portfolio</a>
+                <a class="text-sm font-semibold tracking-wide hover:text-accent-gold transition-colors"
+                    href="service.html">Services</a>
+                <a class="text-sm font-semibold tracking-wide text-accent-gold" href="about.html">About</a>
+                <a class="text-sm font-semibold tracking-wide hover:text-accent-gold transition-colors"
+                    href="contact.html">Contact</a>
+            </nav>
+            <button onclick="window.location.href='contact.html'"
+                class="bg-primary hover:bg-primary/90 text-background-dark px-8 py-3 rounded-full text-xs font-bold uppercase tracking-widest transition-all btn-glow">
+                Reach Out
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- About Hero - Optimized for impact -->
+        <section class="relative pt-64 pb-32 px-6 overflow-hidden">
+            <div
+                class="absolute top-20 left-1/2 -translate-x-1/2 text-[20vw] font-display font-bold text-white/[0.02] whitespace-nowrap pointer-events-none select-none">
+                HERITAGE</div>
+            <div class="max-w-7xl mx-auto text-center relative z-10 reveal">
+                <span class="text-primary font-bold tracking-[0.5em] text-[10px] uppercase mb-8 block">Est. 2012</span>
+                <h1 class="text-7xl md:text-9xl font-display font-bold leading-none mb-12 tracking-tighter">Legacy of
+                    <br><span class="italic font-light text-primary">Elegance</span>
+                </h1>
+                <div class="max-w-2xl mx-auto">
+                    <p class="text-2xl text-slate-500 font-light leading-relaxed mb-16">
+                        A decade defined by architecting emotion and atmosphere. We eliminate the distance between
+                        imagination and reality.
+                    </p>
+                    <div class="w-px bg-gradient-to-b from-primary to-transparent h-32 mx-auto"></div>
+                </div>
+        </section>
+
+        <!-- Our Story - Split Layout with floating elements -->
+        <section class="py-32 px-6 max-w-7xl mx-auto overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-32 items-center">
+                <div class="relative reveal">
+                    <div class="aspect-[4/5] rounded-[3rem] overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&q=80"
+                            class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000"
+                            alt="Founder">
+                    </div>
+                    <div
+                        class="absolute -bottom-10 -right-10 glass p-10 rounded-3xl border border-white/10 hidden md:block shadow-3xl">
+                        <p class="text-primary text-2xl font-display font-bold italic leading-tight">"Luxury is a
+                            feeling, <br>not a price tag."</p>
+                        <p class="text-[10px] uppercase tracking-widest text-slate-500 mt-4">— Saphira Sterling</p>
+                    </div>
+                </div>
+                <div class="space-y-12 reveal">
+                    <div>
+                        <span class="text-primary font-bold tracking-[0.3em] text-[10px] uppercase mb-6 block">Our
+                            Mission</span>
+                        <h2 class="text-6xl font-display font-bold leading-tight">Uncompromising <br>Standards</h2>
+                    </div>
+                    <p class="text-xl text-slate-400 font-light leading-relaxed">
+                        Dream Aura was born from a singular vision: that every gathering should be a living manuscript,
+                        written with light and rhythm. We don't just plan; we curate the invisible threads of human
+                        connection.
+                    </p>
+                    <div class="grid grid-cols-2 gap-12 pt-10 border-t border-white/5">
+                        <div class="group">
+                            <p
+                                class="text-5xl font-display font-bold text-primary mb-2 transition-transform group-hover:scale-110">
+                                1200+</p>
+                            <p class="text-[10px] uppercase tracking-widest text-slate-600 font-bold">Commissions</p>
+                        </div>
+                        <div class="group">
+                            <p
+                                class="text-5xl font-display font-bold text-primary mb-2 transition-transform group-hover:scale-110">
+                                15+</p>
+                            <p class="text-[10px] uppercase tracking-widest text-slate-600 font-bold">Global Bureaus</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leadership - Modern Studio Grid -->
+        <section class="py-32 px-6 bg-surface-dark/30 border-y border-white/5">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-32 reveal">
+                    <span class="text-primary font-bold tracking-[0.3em] text-[10px] uppercase mb-6 block">The
+                        Collective</span>
+                    <h2 class="text-5xl md:text-6xl font-display font-bold">The Visionaries</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-24">
+                    <div class="reveal group">
+                        <div class="relative mb-10 overflow-hidden rounded-[3rem] aspect-square shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80"
+                                class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110"
+                                alt="Saphira Sterling">
+                            <div
+                                class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <h3 class="text-4xl font-display font-bold mb-2">Saphira Sterling</h3>
+                                <p class="text-[10px] uppercase tracking-[0.4em] text-primary font-bold">Founder •
+                                    Creative Director</p>
+                            </div>
+                        </div>
+                        <p class="mt-8 text-slate-500 font-light leading-relaxed max-w-md">
+                            Architectural designer by trade, atmosphere curator by soul. Saphira defines the artistic
+                            DNA of every Dream Aura residency.
+                        </p>
+                    </div>
+
+                    <div class="reveal group" style="transition-delay: 200ms">
+                        <div class="relative mb-10 overflow-hidden rounded-[3rem] aspect-square shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80"
+                                class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110"
+                                alt="Julian Vane">
+                            <div
+                                class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <h3 class="text-4xl font-display font-bold mb-2">Julian Vane</h3>
+                                <p class="text-[10px] uppercase tracking-[0.4em] text-primary font-bold">Partner •
+                                    Operations</p>
+                            </div>
+                        </div>
+                        <p class="mt-8 text-slate-500 font-light leading-relaxed max-w-md">
+                            The logistical surgeon. Julian ensures that our most complex global orchestrations run with
+                            absolute surgical precision.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Collective Specialists - New Section for Team focus -->
+        <section class="py-32 px-6 max-w-7xl mx-auto reveal">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+                <div class="max-w-xl">
+                    <span class="text-primary font-bold tracking-[0.3em] text-[10px] uppercase mb-6 block">The
+                        Experts</span>
+                    <h2 class="text-5xl font-display font-bold">The Global <br>Collective</h2>
+                </div>
+                <p class="text-slate-500 font-light text-lg max-w-md border-l border-primary/30 pl-8 pb-2">
+                    Behind every masterpiece is a symphony of specialists. From floral architects to discrete logistics
+                    agents.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Specialist 1 -->
+                <div
+                    class="glass p-8 rounded-3xl border border-white/5 group hover:border-primary/30 transition-all duration-500">
+                    <div
+                        class="size-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-background-dark transition-all duration-500">
+                        <span class="material-symbols-outlined">architecture</span>
+                    </div>
+                    <h4 class="text-xl font-display font-bold mb-3">Spatial Architects</h4>
+                    <p class="text-sm text-slate-500 leading-relaxed font-light">Translating blueprints into immersive
+                        environments centered on rhythm and flow.</p>
+                </div>
+
+                <!-- Specialist 2 -->
+                <div
+                    class="glass p-8 rounded-3xl border border-white/5 group hover:border-primary/30 transition-all duration-500">
+                    <div
+                        class="size-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-background-dark transition-all duration-500">
+                        <span class="material-symbols-outlined">eco</span>
+                    </div>
+                    <h4 class="text-xl font-display font-bold mb-3">Floral Sculptors</h4>
+                    <p class="text-sm text-slate-500 leading-relaxed font-light">Curation of living art that speaks to
+                        the senses through texture and palette.</p>
+                </div>
+
+                <!-- Specialist 3 -->
+                <div
+                    class="glass p-8 rounded-3xl border border-white/5 group hover:border-primary/30 transition-all duration-500">
+                    <div
+                        class="size-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-background-dark transition-all duration-500">
+                        <span class="material-symbols-outlined">support_agent</span>
+                    </div>
+                    <h4 class="text-xl font-display font-bold mb-3">Logistics Surgeons</h4>
+                    <p class="text-sm text-slate-500 leading-relaxed font-light">Handling the impossible with absolute
+                        discretion and surgical coordination.</p>
+                </div>
+
+                <!-- Specialist 4 -->
+                <div
+                    class="glass p-8 rounded-3xl border border-white/5 group hover:border-primary/30 transition-all duration-500">
+                    <div
+                        class="size-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-background-dark transition-all duration-500">
+                        <span class="material-symbols-outlined">restaurant</span>
+                    </div>
+                    <h4 class="text-xl font-display font-bold mb-3">Sensory Curators</h4>
+                    <p class="text-sm text-slate-500 leading-relaxed font-light">Orchestrating culinary and auditory
+                        excellence to complete the atmosphere.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-surface-dark py-24 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p class="text-[10px] uppercase tracking-[0.5em] text-slate-600">Dream Aura Events • Paris • New York •
+                Dubai • Tokyo</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
